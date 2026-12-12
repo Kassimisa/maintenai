@@ -1,0 +1,326 @@
+{
+  "iforest (référence de départ)": {
+    "protocol": "per-file",
+    "params": {
+      "method": "iforest",
+      "window": 10,
+      "long_factor": 1,
+      "smooth": 1,
+      "sensitivity": "equilibre",
+      "threshold_factor": 1.0,
+      "train_rows": 400
+    },
+    "overall": {
+      "precision": 0.73,
+      "recall": 0.496,
+      "f1": 0.59,
+      "false_alarm_rate": 0.212,
+      "n_points": 23801,
+      "events_detected": 0.971,
+      "median_delay_s": 6.0,
+      "false_alerts_per_hour": 56.27
+    },
+    "by_group": {
+      "other": {
+        "precision": 0.734,
+        "recall": 0.636,
+        "f1": 0.681,
+        "false_alarm_rate": 0.261,
+        "n_points": 9329,
+        "events_detected": 0.929,
+        "median_delay_s": 4.0,
+        "false_alerts_per_hour": 54.41
+      },
+      "valve1": {
+        "precision": 0.689,
+        "recall": 0.366,
+        "f1": 0.478,
+        "false_alarm_rate": 0.191,
+        "n_points": 11760,
+        "events_detected": 1.0,
+        "median_delay_s": 7.0,
+        "false_alerts_per_hour": 62.76
+      },
+      "valve2": {
+        "precision": 0.846,
+        "recall": 0.577,
+        "f1": 0.687,
+        "false_alarm_rate": 0.133,
+        "n_points": 2712,
+        "events_detected": 1.0,
+        "median_delay_s": 11.5,
+        "false_alerts_per_hour": 34.51
+      }
+    }
+  },
+  "autoencoder": {
+    "protocol": "per-file",
+    "params": {
+      "method": "autoencoder",
+      "window": 10,
+      "long_factor": 3,
+      "smooth": 15,
+      "sensitivity": "equilibre",
+      "threshold_factor": 1.5,
+      "train_rows": 400
+    },
+    "overall": {
+      "precision": 0.643,
+      "recall": 0.948,
+      "f1": 0.766,
+      "false_alarm_rate": 0.608,
+      "n_points": 23801,
+      "events_detected": 0.971,
+      "median_delay_s": 0.0,
+      "false_alerts_per_hour": 4.84
+    },
+    "by_group": {
+      "other": {
+        "precision": 0.645,
+        "recall": 0.932,
+        "f1": 0.763,
+        "false_alarm_rate": 0.578,
+        "n_points": 9329,
+        "events_detected": 0.929,
+        "median_delay_s": 0.0,
+        "false_alerts_per_hour": 4.63
+      },
+      "valve1": {
+        "precision": 0.646,
+        "recall": 0.953,
+        "f1": 0.77,
+        "false_alarm_rate": 0.606,
+        "n_points": 11760,
+        "events_detected": 1.0,
+        "median_delay_s": 3.0,
+        "false_alerts_per_hour": 4.9
+      },
+      "valve2": {
+        "precision": 0.628,
+        "recall": 0.975,
+        "f1": 0.764,
+        "false_alarm_rate": 0.734,
+        "n_points": 2712,
+        "events_detected": 1.0,
+        "median_delay_s": 0.0,
+        "false_alerts_per_hour": 5.31
+      }
+    }
+  },
+  "pca": {
+    "protocol": "per-file",
+    "params": {
+      "method": "pca",
+      "window": 10,
+      "long_factor": 3,
+      "smooth": 15,
+      "sensitivity": "equilibre",
+      "threshold_factor": 1.5,
+      "train_rows": 400
+    },
+    "overall": {
+      "precision": 0.735,
+      "recall": 0.865,
+      "f1": 0.795,
+      "false_alarm_rate": 0.362,
+      "n_points": 23801,
+      "events_detected": 1.0,
+      "median_delay_s": 18.0,
+      "false_alerts_per_hour": 2.12
+    },
+    "by_group": {
+      "other": {
+        "precision": 0.683,
+        "recall": 0.851,
+        "f1": 0.758,
+        "false_alarm_rate": 0.445,
+        "n_points": 9329,
+        "events_detected": 1.0,
+        "median_delay_s": 9.0,
+        "false_alerts_per_hour": 1.93
+      },
+      "valve1": {
+        "precision": 0.754,
+        "recall": 0.872,
+        "f1": 0.809,
+        "false_alarm_rate": 0.329,
+        "n_points": 11760,
+        "events_detected": 1.0,
+        "median_delay_s": 28.0,
+        "false_alerts_per_hour": 2.45
+      },
+      "valve2": {
+        "precision": 0.843,
+        "recall": 0.883,
+        "f1": 0.863,
+        "false_alarm_rate": 0.209,
+        "n_points": 2712,
+        "events_detected": 1.0,
+        "median_delay_s": 45.0,
+        "false_alerts_per_hour": 1.33
+      }
+    }
+  },
+  "mahalanobis · sensible": {
+    "protocol": "per-file",
+    "params": {
+      "method": "mahalanobis",
+      "window": 10,
+      "long_factor": 3,
+      "smooth": 15,
+      "sensitivity": "sensible",
+      "threshold_factor": 1.0,
+      "train_rows": 400
+    },
+    "overall": {
+      "precision": 0.771,
+      "recall": 0.861,
+      "f1": 0.814,
+      "false_alarm_rate": 0.296,
+      "n_points": 23801,
+      "events_detected": 0.971,
+      "median_delay_s": 21.0,
+      "false_alerts_per_hour": 0.91
+    },
+    "by_group": {
+      "other": {
+        "precision": 0.718,
+        "recall": 0.814,
+        "f1": 0.763,
+        "false_alarm_rate": 0.36,
+        "n_points": 9329,
+        "events_detected": 0.929,
+        "median_delay_s": 10.0,
+        "false_alerts_per_hour": 0.39
+      },
+      "valve1": {
+        "precision": 0.787,
+        "recall": 0.898,
+        "f1": 0.839,
+        "false_alarm_rate": 0.282,
+        "n_points": 11760,
+        "events_detected": 1.0,
+        "median_delay_s": 35.5,
+        "false_alerts_per_hour": 1.22
+      },
+      "valve2": {
+        "precision": 0.899,
+        "recall": 0.859,
+        "f1": 0.879,
+        "false_alarm_rate": 0.122,
+        "n_points": 2712,
+        "events_detected": 1.0,
+        "median_delay_s": 47.0,
+        "false_alerts_per_hour": 1.33
+      }
+    }
+  },
+  "mahalanobis · equilibre": {
+    "protocol": "per-file",
+    "params": {
+      "method": "mahalanobis",
+      "window": 10,
+      "long_factor": 3,
+      "smooth": 15,
+      "sensitivity": "equilibre",
+      "threshold_factor": 1.5,
+      "train_rows": 400
+    },
+    "overall": {
+      "precision": 0.824,
+      "recall": 0.8,
+      "f1": 0.812,
+      "false_alarm_rate": 0.198,
+      "n_points": 23801,
+      "events_detected": 0.941,
+      "median_delay_s": 28.0,
+      "false_alerts_per_hour": 0.91
+    },
+    "by_group": {
+      "other": {
+        "precision": 0.737,
+        "recall": 0.778,
+        "f1": 0.757,
+        "false_alarm_rate": 0.314,
+        "n_points": 9329,
+        "events_detected": 0.857,
+        "median_delay_s": 10.5,
+        "false_alerts_per_hour": 0.77
+      },
+      "valve1": {
+        "precision": 0.872,
+        "recall": 0.838,
+        "f1": 0.854,
+        "false_alarm_rate": 0.143,
+        "n_points": 11760,
+        "events_detected": 1.0,
+        "median_delay_s": 46.5,
+        "false_alerts_per_hour": 1.22
+      },
+      "valve2": {
+        "precision": 0.97,
+        "recall": 0.713,
+        "f1": 0.822,
+        "false_alarm_rate": 0.028,
+        "n_points": 2712,
+        "events_detected": 1.0,
+        "median_delay_s": 53.5,
+        "false_alerts_per_hour": 0.0
+      }
+    }
+  },
+  "mahalanobis · precis": {
+    "protocol": "per-file",
+    "params": {
+      "method": "mahalanobis",
+      "window": 10,
+      "long_factor": 3,
+      "smooth": 15,
+      "sensitivity": "precis",
+      "threshold_factor": 3.0,
+      "train_rows": 400
+    },
+    "overall": {
+      "precision": 0.889,
+      "recall": 0.645,
+      "f1": 0.747,
+      "false_alarm_rate": 0.094,
+      "n_points": 23801,
+      "events_detected": 0.853,
+      "median_delay_s": 58.0,
+      "false_alerts_per_hour": 0.0
+    },
+    "by_group": {
+      "other": {
+        "precision": 0.805,
+        "recall": 0.647,
+        "f1": 0.717,
+        "false_alarm_rate": 0.177,
+        "n_points": 9329,
+        "events_detected": 0.714,
+        "median_delay_s": 13.5,
+        "false_alerts_per_hour": 0.0
+      },
+      "valve1": {
+        "precision": 0.943,
+        "recall": 0.668,
+        "f1": 0.782,
+        "false_alarm_rate": 0.047,
+        "n_points": 11760,
+        "events_detected": 0.938,
+        "median_delay_s": 64.0,
+        "false_alerts_per_hour": 0.0
+      },
+      "valve2": {
+        "precision": 1.0,
+        "recall": 0.54,
+        "f1": 0.701,
+        "false_alarm_rate": 0.0,
+        "n_points": 2712,
+        "events_detected": 1.0,
+        "median_delay_s": 71.0,
+        "false_alerts_per_hour": 0.0
+      }
+    }
+  }
+}

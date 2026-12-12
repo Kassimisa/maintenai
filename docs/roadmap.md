@@ -14,8 +14,14 @@ Calée sur les sessions de mentoring UM6P Explorer F26.
 ## Prochaines améliorations techniques
 
 - [ ] Validation sur MetroPT-3 (étiquettes créées à partir des dates de panne)
-- [ ] Autoencodeur / LSTM et comparaison avec l'Isolation Forest
-- [ ] Délai de détection : combien de secondes avant le début de l'anomalie
+- [x] Comparaison de 4 méthodes (Isolation Forest, PCA, autoencodeur, Mahalanobis) : F1 0.59 → 0.81
+- [x] Délai de détection et part des pannes détectées dans les métriques
+- [x] Variables à deux échelles de temps, 3 niveaux de sensibilité (précision jusqu'à 0.89)
+- [x] Explication des alertes (part de chaque capteur), surveillance temps réel, modèle par machine
+- [x] Passerelle + tableau de bord : santé %, pré-alerte, hors ligne, acquittement, réapprentissage
+- [x] Simulateur de pompe (5 pannes) pour tester toute la chaîne sans usine
+- [ ] Notifications (e-mail / SMS / WhatsApp) et comptes utilisateurs
+- [ ] Base de données (historique long) et connexion MQTT aux capteurs ESP32
+- [ ] Autoencodeur LSTM / convolutif (réseau qui voit la séquence entière)
 - [ ] Historique d'interventions consultable par l'assistant
-- [ ] Explication des alertes (quel capteur a déclenché)
 - [ ] Collecte terrain : ESP32 + MPU6050 / ADXL345 → MQTT → MaintenAI

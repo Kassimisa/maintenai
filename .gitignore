@@ -21,6 +21,7 @@ models/
 results/*
 !results/metrics_per-file.json
 !results/metrics_global.json
+!results/comparison_per-file.json
 
 # Divers
 .env

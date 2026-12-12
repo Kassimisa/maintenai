@@ -12,8 +12,24 @@ import matplotlib.pyplot as plt
 import streamlit as st
 
 from maintenai.anomaly.data import list_experiments, load_file
-from maintenai.anomaly.model import AnomalyDetector
+import pandas as pd
+
+from maintenai.anomaly.model import METHODS, SENSITIVITY, AnomalyDetector
+from maintenai.anomaly.monitor import describe_alert, find_alerts
 from maintenai.config import SENSOR_LABELS
+
+SENSITIVITY_LABELS = {
+    "sensible": "Sensible (rate le moins de pannes)",
+    "equilibre": "Équilibrée (recommandé)",
+    "precis": "Précise (presque aucune fausse alerte)",
+}
+
+METHOD_LABELS = {
+    "mahalanobis": "Mahalanobis (recommandé)",
+    "pca": "PCA",
+    "autoencoder": "Autoencodeur (réseau de neurones)",
+    "iforest": "Isolation Forest",
+}
 
 st.set_page_config(page_title="MaintenAI", page_icon="🔧", layout="wide")
 st.title("🔧 MaintenAI")
@@ -23,12 +39,12 @@ tab_monitor, tab_assistant = st.tabs(["📈 Surveillance machine", "💬 Assista
 
 
 @st.cache_data
-def run_detection(path: str, train_rows: int, window: int, quantile: float):
+def run_detection(path: str, train_rows: int, method: str, sensitivity: str):
     df = load_file(Path(path))
-    model = AnomalyDetector(window=window, threshold_quantile=quantile).fit(df.iloc[:train_rows])
+    model = AnomalyDetector(method=method, sensitivity=sensitivity).fit(df.iloc[:train_rows])
     df = df.assign(score=model.score(df), alert=model.predict(df))
     df.loc[df.index[:train_rows], "alert"] = 0  # période d'apprentissage : pas d'alerte
-    return df, model.threshold
+    return df, model.threshold, find_alerts(model, df, skip=train_rows)
 
 
 with tab_monitor:
@@ -38,24 +54,28 @@ with tab_monitor:
         st.error(str(exc))
         st.stop()
 
-    col1, col2, col3 = st.columns(3)
+    col1, col2, col3, col4 = st.columns(4)
     group = col1.selectbox("Groupe d'expériences", list(experiments))
     path = col2.selectbox("Expérience", experiments[group], format_func=lambda p: p.name)
-    window = col3.slider("Fenêtre glissante (s)", 1, 60, 10)
-    train_rows, quantile = 400, 0.99
+    method = col3.selectbox("Méthode", METHODS, format_func=METHOD_LABELS.get)
+    sensitivity = col4.selectbox("Sensibilité", list(SENSITIVITY), index=1,
+                                 format_func=SENSITIVITY_LABELS.get)
+    train_rows = 400
 
-    df, threshold = run_detection(str(path), train_rows, window, quantile)
+    df, threshold, alerts = run_detection(str(path), train_rows, method, sensitivity)
     test = df.iloc[train_rows:]
-    n_alerts = int(test["alert"].sum())
 
     m1, m2, m3 = st.columns(3)
-    m1.metric("Points surveillés", len(test))
-    m2.metric("Alertes levées", n_alerts)
-    m3.metric("Anomalies réelles (étiquettes)", int(test["anomaly"].sum()))
+    m1.metric("Secondes surveillées", len(test))
+    m2.metric("Alertes", len(alerts))
+    m3.metric("Secondes en anomalie (étiquettes)", int(test["anomaly"].sum()))
 
-    if n_alerts:
-        first = test.index[test["alert"] == 1][0]
-        st.error(f"⚠️ Anomalie détectée à partir de {first:%H:%M:%S} sur la pompe du banc SKAB")
+    if alerts:
+        for a in alerts:
+            causes = ", ".join(f"**{s['label']}** ({s['share']:.0%})" for s in a["top_sensors"])
+            st.error(f"⚠️ Anomalie de {pd.Timestamp(a['start']):%H:%M:%S} à "
+                     f"{pd.Timestamp(a['end']):%H:%M:%S} ({a['duration_s']} s) · gravité "
+                     f"×{a['severity']} · capteurs en cause : {causes}")
     else:
         st.success("✅ Aucun comportement anormal détecté")
 
@@ -82,10 +102,10 @@ with tab_monitor:
     st.caption("Zones orange : anomalies réelles étiquetées. Le modèle apprend sur les 400 "
                "premières secondes (fonctionnement normal) puis surveille la suite.")
 
-    if n_alerts:
+    if alerts:
         st.session_state["alert_context"] = (
-            f"Anomalie détectée sur une pompe à eau (expérience {group}/{path.name}) : "
-            "comportement anormal des capteurs de vibration, pression, courant et débit."
+            f"Machine : pompe à eau centrifuge (expérience {group}/{path.name}). "
+            + describe_alert(alerts[-1])
         )
 
 with tab_assistant:

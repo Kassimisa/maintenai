@@ -44,6 +44,50 @@
   color-scheme: dark;
 }
 
+
+/* ============ Assistant de diagnostic ============ */
+.assist { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 20px; align-items: start; }
+@media (max-width: 1100px) { .assist { grid-template-columns: 1fr; } }
+.chat { display: flex; flex-direction: column; height: calc(100vh - 140px); min-height: 540px; overflow: hidden; }
+.chat-h { display: flex; gap: 10px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.chat-h h3 { margin: 0; font-size: 14px; font-weight: 650; }
+.thread { flex: 1; overflow-y: auto; padding: 20px 18px; display: flex; flex-direction: column; gap: 12px; background: var(--surface-2); }
+.msg { max-width: 80%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.55; animation: slide .18s ease-out; overflow-wrap: anywhere; }
+.msg.bot { background: var(--surface); border: 1px solid var(--border); align-self: flex-start; border-top-left-radius: 4px; }
+.msg.me { background: var(--brand); color: #fff; align-self: flex-end; border-top-right-radius: 4px; }
+.msg.q { border-left: 3px solid var(--brand); }
+.msg.llm { border-left: 3px solid var(--learn); }
+.msg.ok { border-left: 3px solid var(--ok); }
+.msg.esc { border-left: 3px solid var(--warn); }
+.msg .tag { display: block; font-size: 11.5px; font-weight: 650; color: var(--text-3); margin-bottom: 3px; text-transform: uppercase; letter-spacing: .03em; }
+.msg details { margin-top: 6px; font-size: 12.5px; color: var(--text-2); }
+.msg summary { cursor: pointer; color: var(--brand); font-weight: 600; }
+.msg.prop { max-width: 92%; border: 1px solid color-mix(in srgb, var(--ok) 45%, transparent); border-left: 3px solid var(--ok); }
+.msg.prop ol { margin: 8px 0 0; padding-left: 20px; } .msg.prop li { margin: 3px 0; }
+.msg .safety { margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: var(--warn-soft); font-size: 13px; }
+.msg .why { color: var(--text-2); font-size: 13px; margin-top: 4px; }
+.msg .refs { margin-top: 10px; font-size: 13px; } .msg .refs a { color: var(--brand); }
+.msg .refs details { margin-top: 4px; } .msg .refs .maker { margin-top: 4px; } .msg .refs .faint { margin-top: 4px; font-size: 12px; }
+.typing { display: inline-flex; gap: 4px; align-items: center; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--text-3); animation: blink 1s infinite; }
+.typing i:nth-child(2) { animation-delay: .2s; } .typing i:nth-child(3) { animation-delay: .4s; }
+.choices { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 18px 0; }
+.choices:empty { display: none; }
+.composer { display: flex; gap: 8px; padding: 12px 18px 16px; }
+.composer input { flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text); font: inherit; }
+.composer input:focus, .welcome textarea:focus { outline: 2px solid color-mix(in srgb, var(--brand) 40%, transparent); border-color: var(--brand); }
+.welcome { margin: auto; width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 12px; }
+.welcome h3 { margin: 0; font-size: 18px; } .welcome p { margin: 0; color: var(--text-2); }
+.welcome textarea { width: 100%; min-height: 92px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; resize: vertical; }
+.welcome .chip { cursor: pointer; } .welcome .chip:hover { border-color: var(--brand); color: var(--brand); }
+.hyp { display: flex; flex-direction: column; gap: 12px; }
+.hyp .row { font-size: 13px; display: flex; justify-content: space-between; gap: 8px; }
+.hyp .bar { height: 6px; background: var(--grid); border-radius: 4px; overflow: hidden; margin-top: 4px; }
+.hyp .bar i { display: block; height: 100%; background: var(--brand); border-radius: 4px; transition: width .3s; }
+.hyp .lead .bar i { background: var(--ok); }
+.iv { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.iv:last-child { border-bottom: 0; } .iv b { display: block; }
+
 /* ============ Base ============ */
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -123,7 +167,7 @@ button { font: inherit; cursor: pointer; }
 .card-b { padding: 16px 20px 20px; }
 
 /* Indicateurs de parc */
-.kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
 @media (max-width: 1200px) { .kpis { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 640px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
 .kpi { padding: 16px 18px; display: flex; gap: 14px; align-items: center; }
@@ -185,6 +229,20 @@ button { font: inherit; cursor: pointer; }
 .facts div { background: var(--surface); padding: 11px 14px; }
 .facts small { display: block; font-size: 11.5px; color: var(--text-3); margin-bottom: 2px; }
 .facts b { font-size: 14px; font-weight: 650; }
+
+/* Prévision de panne */
+.fc { display: grid; grid-template-columns: 320px 1fr; gap: 24px; align-items: center; }
+@media (max-width: 900px) { .fc { grid-template-columns: 1fr; } }
+.fc .eta { font-size: 13px; color: var(--text-2); }
+.fc .eta b { display: block; font-size: 34px; line-height: 1.15; font-weight: 750; color: var(--warn); margin: 2px 0 4px; }
+.fc .eta b.soon { color: var(--bad); }
+.fc .range { font-size: 13px; color: var(--text-2); }
+.fc .why { margin-top: 12px; font-size: 13px; border-top: 1px solid var(--border); padding-top: 10px; display: grid; gap: 4px; }
+.fc .why span { color: var(--text-3); }
+.fc svg { width: 100%; height: auto; display: block; }
+.fc-msg { display: flex; gap: 14px; align-items: center; }
+.fc-msg .bi { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.fc-msg h4 { margin: 0 0 2px; font-size: 15px; } .fc-msg p { margin: 0; color: var(--text-2); font-size: 13px; }
 
 /* Graphique principal */
 .chart { position: relative; }
@@ -249,6 +307,62 @@ dialog .acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4
 .toast button { background: none; border: 0; color: var(--text-3); font-size: 16px; grid-row: 1 / span 2; grid-column: 2; align-self: start; }
 .toast.ok { border-left-color: var(--ok); }
 @keyframes slide { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* États : arrêt et stabilisation (changement de régime) */
+.dot.stop { background: var(--text-3); } .dot.settle { background: var(--brand); }
+.pill.stop { background: var(--off-soft); color: var(--text-2); } .pill.settle { background: var(--brand-soft); color: var(--brand); }
+.banner.stop { background: var(--off-soft); border-color: var(--border-strong); } .banner.stop .bi { background: var(--text-3); }
+.banner.settle { background: var(--brand-soft); border-color: color-mix(in srgb, var(--brand) 35%, transparent); } .banner.settle .bi { background: var(--brand); }
+
+/* Navigation */
+.nav { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px 0; }
+.nav button { display: flex; align-items: center; gap: 10px; background: transparent; border: 0; color: var(--side-text); padding: 9px 10px; border-radius: 8px; text-align: left; font-weight: 550; }
+.nav button:hover { background: var(--side-2); }
+.nav button.on { background: var(--side-2); color: #fff; box-shadow: inset 3px 0 0 #0b6bcb; }
+.user { display: flex; align-items: center; gap: 9px; padding: 4px 6px 4px 4px; border: 1px solid var(--border); border-radius: 99px; }
+.user .avatar { width: 28px; height: 28px; }
+.user b { font-size: 13px; display: block; line-height: 1.1; } .user small { font-size: 11px; color: var(--text-3); }
+@media (max-width: 640px) { .user div { display: none; } }
+
+/* Écran de connexion */
+.auth { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 20px;
+        background: radial-gradient(circle at 30% 20%, #13335a 0, #0c1825 55%, #070c12 100%); }
+.auth .box { width: min(400px, 100%); background: var(--surface); border-radius: 16px; padding: 30px 28px; box-shadow: 0 30px 80px rgba(0,0,0,.4); }
+.auth .box .brand { border: 0; padding: 0 0 18px; } .auth .box .brand b { color: var(--text); font-size: 18px; } .auth .box .brand span { color: var(--text-3); }
+.auth h2 { margin: 0 0 4px; font-size: 19px; } .auth p { margin: 0 0 18px; color: var(--text-2); font-size: 13.5px; }
+.auth .err { color: var(--bad); font-size: 13px; min-height: 18px; margin: 4px 0 0; }
+
+/* Formulaires */
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--text-2); }
+.field input, .field select { width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text); font: inherit; font-weight: 400; }
+.field input:focus, .field select:focus { outline: 2px solid color-mix(in srgb, var(--brand) 40%, transparent); border-color: var(--brand); }
+.field small { font-weight: 400; color: var(--text-3); }
+.form { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+.form .wide { grid-column: 1 / -1; }
+.check { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 550; color: var(--text); }
+.check input { width: 16px; height: 16px; accent-color: var(--brand); }
+.row-acts { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 16px; }
+.split2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 1100px) { .split2 { grid-template-columns: 1fr; } }
+.keybox { display: flex; gap: 8px; align-items: center; }
+.keybox code { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 9px 12px; }
+.note { font-size: 12.5px; color: var(--text-2); background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.limits td { padding: 6px 8px; } .limits input { width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text); font: inherit; }
+dialog.wide { width: min(680px, calc(100vw - 32px)); }
+dialog select { width: 100%; margin-top: 6px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text); font: inherit; }
+.page-h { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.page-h h2 { margin: 0; font-size: 20px; } @media screen { .page-h h2 { display: none; } }
+.page-h .right { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+
+body:not(.is-admin) .admin-only { display: none !important; }
+
+/* Impression du rapport (PDF via le navigateur) */
+@media print {
+  .side, .top, .no-print, .toasts { display: none !important; }
+  .app { display: block; } body { background: #fff; color: #000; }
+  .card { box-shadow: none; border-color: #ccc; break-inside: avoid; }
+  .content { padding: 0; max-width: none; }
+}
 </style>
 </head>
 <body>
@@ -259,6 +373,12 @@ dialog .acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4
       <div class="logo"><svg width="20" height="20" viewBox="0 0 32 32"><path d="M4 18h6l3.5-9 5 15 3.5-8H28" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div><b>MaintenAI</b><span>Maintenance prédictive</span></div>
     </div>
+    <nav class="nav" id="nav">
+      <button data-view="monitor" class="on"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Surveillance</button>
+      <button data-view="assistant"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 14h4"/></svg>Assistant de diagnostic</button>
+      <button data-view="report"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Rapport de maintenance</button>
+      <button data-view="settings"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Réglages</button>
+    </nav>
     <div class="side-section">
       <div class="side-title"><span>Parc machines</span><span id="countAll">0</span></div>
       <input class="search" id="search" placeholder="Rechercher une machine" autocomplete="off">
@@ -276,17 +396,22 @@ dialog .acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4
   <!-- ============ Contenu ============ -->
   <div class="main">
     <header class="top">
-      <div><h1>Surveillance en temps réel</h1><div class="sub">Détection d'anomalies par IA · actualisation chaque seconde</div></div>
+      <div><h1 id="pageTitle">Surveillance en temps réel</h1><div class="sub" id="pageSub">Détection d'anomalies par IA · actualisation chaque seconde</div></div>
       <div class="right">
         <span class="live" id="live"><i></i>En direct</span>
         <span class="clock num" id="clock"></span>
         <button class="iconbtn" id="themeBtn" title="Changer de thème" aria-label="Changer de thème">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         </button>
+        <span class="user" id="userBox" hidden><span class="avatar" id="userAv"></span><div><b id="userName"></b><small id="userRole"></small></div></span>
+        <button class="iconbtn" id="logoutBtn" title="Se déconnecter" aria-label="Se déconnecter" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        </button>
       </div>
     </header>
 
     <div class="content">
+     <div id="monitorView" style="display:contents">
       <section class="kpis" id="kpis"></section>
 
       <section id="downState" class="card empty" hidden>
@@ -302,13 +427,16 @@ dialog .acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4
         <h3>Aucune machine connectée</h3>
         <p>La passerelle attend les mesures des capteurs. Pour tester, lancez une machine virtuelle dans un autre terminal :</p>
         <code>python -m maintenai.simulator.send --machine pompe-01 --speed 5 --fault vanne@500:120</code>
+        <p style="margin-top:14px">Un vrai capteur (ESP32, automate) envoie ses mesures avec la clé d'appareil : voir <b>Réglages</b>.</p>
       </section>
 
       <div id="detail" hidden style="display:flex;flex-direction:column;gap:20px">
         <section class="card">
           <div class="mhead">
-            <h2 id="mName"></h2><span id="mPill"></span><span class="meta num" id="mSeen"></span>
-            <div class="acts"><button class="btn" id="retrainBtn">
+            <div><h2 id="mName"></h2><div class="meta" id="mWhere"></div></div><span id="mPill"></span><span class="meta num" id="mSeen"></span>
+            <div class="acts"><button class="btn admin-only" id="msetBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+              Réglages</button><button class="btn admin-only" id="retrainBtn">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>
               Réapprendre</button></div>
           </div>
@@ -331,7 +459,13 @@ dialog .acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4
             <div id="causes"></div>
             <div id="checks"></div>
             <div class="facts" id="facts"></div>
+            <div id="mnote"></div>
           </div>
+        </section>
+
+        <section class="card" id="fcCard">
+          <div class="card-h"><h3>Prévision de panne</h3><span class="hint" id="fcHint"></span></div>
+          <div class="card-b" id="fcBody"></div>
         </section>
 
         <section class="card">
@@ -365,7 +499,131 @@ dialog .acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4
           <div class="card-b" style="padding-top:12px"><div class="table-wrap" id="alerts"></div></div>
         </section>
       </div>
+     </div>
+
+      <!-- ============ Rapport de maintenance ============ -->
+      <div id="reportView" hidden style="display:flex;flex-direction:column;gap:20px">
+        <div class="page-h">
+          <div><h2>Rapport de maintenance</h2><div class="muted" id="repSub"></div></div>
+          <div class="right no-print">
+            <select class="btn" id="repDays" aria-label="Période"><option value="7">7 derniers jours</option><option value="30" selected>30 derniers jours</option><option value="90">90 derniers jours</option></select>
+            <button class="btn" id="repCsv">Exporter (Excel)</button>
+            <button class="btn primary" id="repPrint">Imprimer / PDF</button>
+          </div>
+        </div>
+        <section class="kpis" id="repKpis"></section>
+        <section class="card"><div class="card-h"><h3>Par machine</h3><span class="hint">1 mesure = 1 seconde de fonctionnement observé</span></div>
+          <div class="card-b"><div class="table-wrap" id="repTable"></div></div></section>
+        <section class="card"><div class="card-h"><h3>Lecture du rapport</h3></div><div class="card-b muted" style="font-size:13px">
+          <b>Disponibilité</b> : part du temps observé où la machine tourne (hors arrêts). <b>Temps en alerte</b> : part du temps où une anomalie est en cours.
+          <b>Délai de prise en charge</b> : temps moyen entre le début d'une alerte et son acquittement par un technicien.
+          <b>Santé moyenne</b> : indice de santé de l'IA, moyenné sur le temps de marche.</div></section>
+      </div>
+
+      <!-- ============ Assistant de diagnostic ============ -->
+      <div id="assistantView" hidden>
+        <div class="assist">
+          <section class="card chat">
+            <div class="chat-h"><h3>Diagnostic guidé</h3><span class="chip" id="aMachine" hidden></span>
+              <span class="faint" style="font-size:12px" id="aLlm"></span>
+              <span style="margin-left:auto;display:flex;gap:8px"><button class="btn sm" id="aStop" hidden>Arrêter</button><button class="btn sm" id="aNew">Nouveau diagnostic</button></span></div>
+            <div class="thread" id="aThread" aria-live="polite"></div>
+            <div class="choices" id="aChoices"></div>
+            <form class="composer" id="aForm"><input id="aInput" autocomplete="off" maxlength="2000" placeholder="Votre réponse, ou une question (« comment je vérifie ? »)…" aria-label="Message">
+              <button class="btn primary" id="aSend">Envoyer</button></form>
+          </section>
+          <div style="display:flex;flex-direction:column;gap:20px">
+            <section class="card"><div class="card-h"><h3>Causes possibles</h3><span class="hint" id="aQn"></span></div><div class="card-b" id="aHyp"></div></section>
+            <section class="card"><div class="card-h"><h3>Interventions récentes</h3></div><div class="card-b" id="aHist"></div></section>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ Réglages ============ -->
+      <div id="settingsView" hidden style="display:flex;flex-direction:column;gap:20px">
+        <div class="split2 admin-only">
+          <section class="card"><div class="card-h"><h3>Notifications</h3><span class="hint">prévenir le technicien sans ouvrir le tableau de bord</span></div>
+            <div class="card-b"><form id="notifForm" autocomplete="off">
+              <label class="check"><input type="checkbox" name="email.enabled"> Envoyer par e-mail</label>
+              <div class="form" style="margin:12px 0 18px">
+                <label class="field">Serveur SMTP<input name="email.host" placeholder="smtp.gmail.com"></label>
+                <label class="field">Port<input name="email.port" type="number" min="1" max="65535" value="587"></label>
+                <label class="field">Sécurité<select name="email.security"><option value="starttls">STARTTLS (port 587)</option><option value="ssl">SSL (port 465)</option><option value="none">Aucune</option></select></label>
+                <label class="field">Identifiant<input name="email.username" autocomplete="off"></label>
+                <label class="field">Mot de passe<input name="email.password" type="password" autocomplete="new-password"><small>Gmail : mot de passe d'application</small></label>
+                <label class="field">Expéditeur<input name="email.sender" placeholder="maintenai@usine.ma"></label>
+                <label class="field wide">Destinataires<input name="email.recipients" placeholder="technicien@usine.ma, responsable@usine.ma"></label>
+              </div>
+              <label class="check"><input type="checkbox" name="webhook.enabled"> Envoyer à un webhook (n8n, Slack, Teams, SMS…)</label>
+              <div class="form" style="margin:12px 0 18px">
+                <label class="field wide">Adresse du webhook<input name="webhook.url" placeholder="https://…"></label>
+                <label class="field">Format<select name="webhook.format"><option value="json">JSON (n8n, outil maison)</option><option value="slack">Slack</option><option value="teams">Microsoft Teams</option></select></label>
+                <label class="field">Lien du tableau de bord<input name="dashboard_url" placeholder="http://192.168.1.20:8000"><small>ajouté aux messages</small></label>
+              </div>
+              <div class="field" style="margin-bottom:6px">Événements à envoyer</div>
+              <div id="notifEvents" style="display:flex;flex-wrap:wrap;gap:8px 18px"></div>
+              <div class="row-acts"><span class="muted" id="notifResult" style="margin-right:auto;font-size:12.5px"></span>
+                <button type="button" class="btn" id="notifTest">Envoyer un test</button><button class="btn primary">Enregistrer</button></div>
+            </form></div></section>
+
+          <div style="display:flex;flex-direction:column;gap:20px">
+            <section class="card"><div class="card-h"><h3>Comptes</h3><span class="hint">admin : tout · technicien : consulter et acquitter</span></div>
+              <div class="card-b"><div class="table-wrap" id="usersTable"></div>
+                <form id="userForm" class="form" style="margin-top:16px" autocomplete="off">
+                  <label class="field">Identifiant<input name="username" required minlength="3" maxlength="32" pattern="[a-zA-Z0-9._-]+"></label>
+                  <label class="field">Nom affiché<input name="name" required maxlength="60"></label>
+                  <label class="field">Rôle<select name="role"><option value="technicien">Technicien</option><option value="admin">Administrateur</option></select></label>
+                  <label class="field">Mot de passe initial<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+                  <div class="wide" style="display:flex;justify-content:flex-end"><button class="btn primary">Créer le compte</button></div>
+                </form></div></section>
+            <section class="card"><div class="card-h"><h3>Connexion des capteurs</h3></div>
+              <div class="card-b"><p class="muted" style="margin:0 0 10px;font-size:13px">Chaque capteur (ESP32, automate, simulateur) envoie ses mesures avec cette clé :</p>
+                <div class="keybox"><code id="devKey">••••••••••••••••</code><button class="btn sm" id="keyShow">Afficher</button><button class="btn sm" id="keyCopy">Copier</button><button class="btn sm" id="keyRotate">Nouvelle clé</button></div>
+                <div class="note" style="margin-top:12px">Envoi d'une mesure : <b>POST</b> <span class="num" id="devUrl"></span><br>
+                  en-tête <b>X-Device-Key</b> : la clé · corps JSON : <span class="num">{"timestamp": "…", "values": {"Current": 2.4, …}}</span></div></div></section>
+          </div>
+        </div>
+        <section class="card"><div class="card-h"><h3>Documentation technique</h3><span class="hint" id="docHint">manuels constructeurs utilisés par l'assistant</span></div>
+          <div class="card-b"><div class="table-wrap" id="docTable"></div>
+            <div class="row-acts" style="margin-top:14px"><span class="muted" id="docStatus" style="margin-right:auto;font-size:12.5px"></span>
+              <input type="file" id="docFile" accept="application/pdf,.pdf" hidden><button class="btn primary admin-only" id="docAdd">Ajouter un manuel (PDF)</button></div>
+          </div></section>
+        <section class="card"><div class="card-h"><h3>Historique de maintenance (GMAO)</h3><span class="hint" id="histHint">ordres de travail passés de l'usine : l'assistant y cherche des cas similaires</span></div>
+          <div class="card-b"><div class="table-wrap" id="histTable"></div>
+            <div class="note" style="margin-top:12px">Exportez vos ordres de travail depuis votre GMAO (SAP PM, Maximo, CARL, Excel…) en <b>CSV</b> ou <b>Excel</b>.
+              Colonnes reconnues automatiquement (français ou anglais) : date, machine / équipement, problème / description, cause, action / travaux, durée.
+              Modèle : <a href="/api/history/template" target="_blank" rel="noopener">modele_export_GMAO.csv</a></div>
+            <div class="row-acts" style="margin-top:14px"><span class="muted" id="histStatus" style="margin-right:auto;font-size:12.5px"></span>
+              <input type="file" id="histFile" accept=".csv,.xlsx,.xlsm,.txt" hidden><button class="btn primary admin-only" id="histAdd">Importer un historique</button></div>
+          </div></section>
+        <div class="split2">
+          <section class="card"><div class="card-h"><h3>Mon compte</h3></div>
+            <div class="card-b"><form id="pwForm" class="form" autocomplete="off">
+              <label class="field">Mot de passe actuel<input name="current" type="password" required autocomplete="current-password"></label>
+              <label class="field">Nouveau mot de passe<input name="new" type="password" required minlength="8" autocomplete="new-password"><small>au moins 8 caractères</small></label>
+              <div class="wide" style="display:flex;justify-content:flex-end"><button class="btn primary">Changer le mot de passe</button></div>
+            </form></div></section>
+          <section class="card admin-only"><div class="card-h"><h3>Journal des actions</h3><span class="hint">qui a fait quoi</span></div>
+            <div class="card-b" style="max-height:340px;overflow:auto"><div class="table-wrap" id="auditTable"></div></div></section>
+        </div>
+      </div>
     </div>
+  </div>
+</div>
+
+<!-- ============ Connexion ============ -->
+<div class="auth" id="auth" hidden>
+  <div class="box">
+    <div class="brand"><div class="logo"><svg width="20" height="20" viewBox="0 0 32 32"><path d="M4 18h6l3.5-9 5 15 3.5-8H28" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><b>MaintenAI</b><span>Maintenance prédictive</span></div></div>
+    <form id="loginForm" style="display:flex;flex-direction:column;gap:14px">
+      <div><h2 id="authTitle">Connexion</h2><p id="authText">Connectez-vous pour accéder à la surveillance du parc.</p></div>
+      <label class="field" id="fName" hidden>Votre nom<input name="name" maxlength="60" autocomplete="name"></label>
+      <label class="field">Identifiant<input name="username" required autocomplete="username" autocapitalize="none"></label>
+      <label class="field">Mot de passe<input name="password" type="password" required autocomplete="current-password"></label>
+      <div class="err" id="authErr"></div>
+      <button class="btn primary" style="justify-content:center;padding:11px" id="authBtn">Se connecter</button>
+    </form>
   </div>
 </div>
 
@@ -373,8 +631,29 @@ dialog .acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4
 <dialog id="ackDlg"><form method="dialog" id="ackForm">
   <h3>Prendre en charge l'alerte</h3>
   <p id="ackText"></p>
-  <label>Nom du technicien<input id="ackName" required maxlength="60" autocomplete="name" placeholder="ex. Sara Kassimi"></label>
+  <p>L'alerte sera acquittée au nom de <b id="ackWho"></b>, avec la date et l'heure.</p>
   <div class="acts"><button class="btn" value="cancel" formnovalidate>Annuler</button><button class="btn primary" value="ok">Acquitter l'alerte</button></div>
+</form></dialog>
+
+<dialog id="msetDlg" class="wide"><form method="dialog" id="msetForm">
+  <h3>Réglages de la machine <span class="faint" id="msetId"></span></h3>
+  <div class="form">
+    <label class="field">Nom affiché<input name="name" maxlength="60" placeholder="ex. Pompe de relevage P101"></label>
+    <label class="field">Emplacement<input name="location" maxlength="60" placeholder="ex. Atelier B, ligne 2"></label>
+    <label class="field">Sensibilité<select name="sensitivity">
+      <option value="sensible">Sensible : rate le moins de pannes</option>
+      <option value="equilibre">Équilibrée (conseillée)</option>
+      <option value="precis">Précise : presque aucune fausse alerte</option></select><small>appliquée immédiatement</small></label>
+    <label class="field">Durée d'apprentissage (minutes)<input name="learn" type="number" min="2" max="10080"><small>au prochain apprentissage · couvrir tous les régimes de marche</small></label>
+  </div>
+  <div class="field">Limites critiques <small>(prévision de panne) · vide = valeur par défaut</small></div>
+  <div class="table-wrap"><table class="limits"><thead><tr><th>Capteur</th><th>Limite basse</th><th>Limite haute</th></tr></thead><tbody id="limitsBody"></tbody></table></div>
+  <div class="acts"><button class="btn" value="cancel" formnovalidate>Annuler</button><button class="btn primary" value="ok">Enregistrer</button></div>
+</form></dialog>
+
+<dialog id="confirmDlg"><form method="dialog">
+  <h3 id="confirmTitle"></h3><p id="confirmText"></p>
+  <div class="acts"><button class="btn" value="cancel">Annuler</button><button class="btn danger" value="ok" id="confirmOk">Confirmer</button></div>
 </form></dialog>
 
 <dialog id="retrainDlg"><form method="dialog">
@@ -392,8 +671,12 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
                 set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
-const KIND = { "normal": "normal", "attention": "attention", "alerte": "alerte", "hors ligne": "off", "apprentissage": "learn", "entraîné": "learn" };
-const LABEL = { "normal": "Normal", "attention": "Attention", "alerte": "Alerte", "hors ligne": "Hors ligne", "apprentissage": "Apprentissage", "entraîné": "Apprentissage" };
+const KIND = { "normal": "normal", "attention": "attention", "alerte": "alerte", "hors ligne": "off", "apprentissage": "learn", "entraîné": "learn",
+               "arrêt": "stop", "stabilisation": "settle" };
+const LABEL = { "normal": "Normal", "attention": "Attention", "alerte": "Alerte", "hors ligne": "Hors ligne", "apprentissage": "Apprentissage", "entraîné": "Apprentissage",
+                "arrêt": "À l'arrêt", "stabilisation": "Stabilisation" };
+const ROLE = { admin: "Administrateur", technicien: "Technicien" };
+const title = m => m.name || m.machine;
 const kind = s => KIND[s] || "off";
 const pill = s => `<span class="pill ${kind(s)}"><i class="dot ${kind(s)}" style="animation:none"></i>${esc(LABEL[s] || s)}</span>`;
 const healthColor = h => h == null ? "var(--off)" : h > 50 ? "var(--ok)" : h > 0 ? "var(--warn)" : "var(--bad)";
@@ -424,6 +707,9 @@ const CHECKS = {
   "Volume Flow RateRMS": [["Vanne partiellement fermée ou bloquée", ""], ["Filtre / crépine colmaté", ""], ["Fuite, air dans le circuit, usure de la roue", ""]],
 };
 
+const SENSOR_CHECKS = [["Câble et connecteur du capteur", "arraché, oxydé, desserré"], ["Alimentation du capteur", ""],
+  ["Capteur lui-même : bouché, grippé ou en défaut", "remplacer si besoin"], ["Configuration de l'acquisition (automate, passerelle)", ""]];
+
 function downloadCSV(name, rows) {
   const csv = "﻿" + rows.map(r => r.map(c => `"${String(c ?? "").replace(/"/g, '""')}"`).join(";")).join("\r\n");
   const a = document.createElement("a");
@@ -434,16 +720,19 @@ function downloadCSV(name, rows) {
 // ne reconstruit un bloc que si son contenu a changé : les boutons restent cliquables
 function setHTML(el, html) { if (el._html !== html) { el.innerHTML = html; el._html = html; return true; } return false; }
 
+class AuthNeeded extends Error {}
 async function api(path, opts) {
   const r = await fetch(path, opts);
   const body = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(body.error || r.status);
+  if (r.status === 401 && !path.startsWith("/api/auth/")) { showAuth(); throw new AuthNeeded("connexion requise"); }
+  if (!r.ok) { const e = new Error(body.error || r.status); e.status = r.status; e.body = body; throw e; }
   return body;
 }
+const post = (path, data) => api(path, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(data || {})});
 
 /* ============ État de l'interface ============ */
 let selected = null, filter = "all", query = "", fleet = [], current = null, points = [];
-let failures = 0, initialized = false;
+let failures = 0, initialized = false, me = null, view = "monitor", timer = null;
 const seenAlerts = new Set();
 
 /* ============ Thème ============ */
@@ -476,21 +765,25 @@ function renderFleet() {
     kpi(count("alerte"), "En alerte", "var(--bad)", "var(--bad-soft)", ic('<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5h.01"/>')) +
     kpi(count("attention"), "Sous surveillance renforcée", "var(--warn)", "var(--warn-soft)", ic('<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>')) +
     kpi(count("hors ligne"), "Hors ligne", "var(--off)", "var(--off-soft)", ic('<path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/>')) +
-    kpi(unack, "Alertes à acquitter", "var(--bad)", "var(--bad-soft)", ic('<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>')));
+    kpi(unack, "Alertes à acquitter", "var(--bad)", "var(--bad-soft)", ic('<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>')) +
+    kpi(fleet.filter(m => ["degradation", "limite"].includes(m.forecast?.status) && m.forecast.eta_days <= 30).length,
+        "Pannes prévues sous 30 jours", "var(--warn)", "var(--warn-soft)", ic('<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>')));
 
   $("countAll").textContent = fleet.length;
-  const shown = fleet.filter(m => (filter === "all" || kind(m.state) === filter) && m.machine.toLowerCase().includes(query));
+  const shown = fleet.filter(m => (filter === "all" || kind(m.state) === filter) &&
+    (m.machine + " " + (m.name || "") + " " + (m.location || "")).toLowerCase().includes(query));
   const listChanged = setHTML($("mlist"), shown.length ? shown.map(m => {
-    const k = kind(m.state), h = k === "off" || m.health == null ? null : m.health;
-    const sub = k === "off" ? `Hors ligne · ${ago(m.last_seen_s)}` : k === "learn" ? `Apprentissage ${esc(m.progress || "")}` :
-                m.unacknowledged ? `${m.unacknowledged} alerte(s) à acquitter` : LABEL[m.state];
+    const k = kind(m.state), h = k === "off" || k === "stop" || m.health == null ? null : m.health;
+    const fc = m.forecast, due = fc && fc.status === "degradation" ? ` · panne ~${fmtDays(fc.eta_days)}` : fc && fc.status === "limite" ? " · limite atteinte" : "";
+    const sub = (k === "off" ? `Hors ligne${m.last_seen_s != null ? " · " + ago(m.last_seen_s) : ""}` : k === "learn" ? `Apprentissage ${esc(m.progress || "")}` :
+                m.unacknowledged ? `${m.unacknowledged} alerte(s) à acquitter` : LABEL[m.state] || esc(m.state)) + due;
     return `<button class="mitem ${m.machine === selected ? "sel" : ""}" data-id="${esc(m.machine)}">
       <span class="dot ${k}"></span>
-      <span><div class="nm">${esc(m.machine)}</div><div class="sub">${sub}</div>
+      <span><div class="nm">${esc(title(m))}</div><div class="sub">${sub}</div>
         <div class="mbar"><i style="width:${h ?? 0}%;background:${healthColor(h)}"></i></div></span>
       <span class="hp num" style="color:${healthColor(h)}">${h == null ? "–" : Math.round(h) + "%"}</span></button>`;
   }).join("") : `<div style="padding:16px 6px;font-size:12.5px;color:var(--side-muted)">${fleet.length ? "Aucune machine pour ce filtre." : "En attente des premières mesures…"}</div>`);
-  if (listChanged) document.querySelectorAll(".mitem").forEach(el => el.onclick = () => { selected = el.dataset.id; points = []; refresh(); });
+  if (listChanged) document.querySelectorAll(".mitem").forEach(el => el.onclick = () => { selected = el.dataset.id; points = []; setView("monitor"); refresh(); });
 
   const total = fleet.reduce((n, m) => n + (m.unacknowledged || 0), 0);
   document.title = (total ? `(${total}) ` : "") + "MaintenAI · Surveillance";
@@ -499,8 +792,9 @@ function renderFleet() {
 /* ============ Détail d'une machine ============ */
 function renderDetail() {
   const m = current; if (!m) return;
-  const k = kind(m.state), h = k === "off" ? null : m.health;
-  $("mName").textContent = m.machine;
+  const k = kind(m.state), h = k === "off" || k === "stop" ? null : m.health;
+  $("mName").textContent = title(m);
+  $("mWhere").textContent = [m.name ? m.machine : "", m.location, m.mode && k !== "off" ? "régime : " + m.mode : ""].filter(Boolean).join(" · ");
   $("mPill").innerHTML = pill(m.state);
   $("mSeen").textContent = m.last_seen_s != null ? "Dernière mesure " + ago(m.last_seen_s) : "";
 
@@ -511,22 +805,34 @@ function renderDetail() {
   $("ringArc").style.opacity = frac > 0.005 ? 1 : 0;  // pas de point résiduel à 0 %
   $("hVal").textContent = h == null ? "–" : Math.round(h) + "%";
   $("hVal").style.color = healthColor(h);
-  $("hLbl").textContent = k === "learn" ? "apprentissage en cours" : k === "off" ? "pas de données" : "indice de santé";
+  $("hLbl").textContent = k === "learn" ? "apprentissage en cours" : k === "off" ? "pas de données" : k === "stop" ? "machine à l'arrêt" : k === "settle" ? "dernière valeur jugée" : "indice de santé";
 
   // bandeau d'état
   const a = m.open_alert;
+  const ackBtn = x => x.ack_by ? `<span class="pill normal">✓ Acquittée</span>` : `<button class="btn danger sm" onclick="openAck(${x.id})">Acquitter</button>`;
   let ban;
-  if (k === "off") ban = ["off", ICON.off, "Machine hors ligne", `Aucune mesure reçue depuis ${Math.round(m.last_seen_s)} s. Vérifier l'alimentation du capteur ou la connexion réseau.`, ""];
+  if (k === "off") ban = ["off", ICON.off, "Machine hors ligne", m.last_seen_s == null ? "Aucune mesure reçue depuis le démarrage de la passerelle." : `Aucune mesure reçue depuis ${Math.round(m.last_seen_s)} s. Vérifier l'alimentation du capteur ou la connexion réseau.`, ""];
+  else if (k === "stop") ban = ["stop", ICON.learn, "Machine à l'arrêt",
+           "L'arrêt est reconnu : il ne déclenche pas d'alerte. La surveillance reprend au redémarrage, après stabilisation." +
+           (a ? ` <b>L'alerte du ${tFmt(a.start)} reste ouverte</b> : un arrêt ne répare pas la panne.` : ""), a ? ackBtn(a) : ""];
+  else if (k === "settle") ban = ["settle", ICON.learn, "Changement de régime : stabilisation",
+           `La machine change de régime de marche (${esc(m.mode || "")}). L'IA attend qu'elle se stabilise avant de la juger, pour éviter les fausses alertes.` +
+           (a ? ` <b>L'alerte du ${tFmt(a.start)} reste ouverte.</b>` : ""), a ? ackBtn(a) : ""];
   else if (k === "learn") {
     const [n, tot] = String(m.progress || "0/1").split("/").map(Number);
     ban = ["learn", ICON.learn, "Apprentissage du fonctionnement normal",
            `${n} / ${tot} mesures. La surveillance démarre automatiquement à la fin.<div class="progress"><i style="width:${Math.min(100, 100 * n / (tot || 1))}%"></i></div>`, ""];
-  } else if (a) ban = ["alerte", ICON.bad, `Alerte en cours depuis ${tFmt(a.start)}`,
-           `Gravité ×${esc(a.severity)} par rapport au seuil. ${a.ack_by ? "Prise en charge par " + esc(a.ack_by) + "." : "En attente de prise en charge."}`,
+  } else if (a && a.frozen?.length) ban = ["alerte", ICON.bad,
+           `Capteur figé : ${esc(a.frozen.map(s => splitLabel(m.labels[s] || s)[0]).join(", "))}`,
+           `Sa valeur ne varie plus depuis ${tFmt(a.start)} : capteur bloqué, débranché ou câble coupé. La machine n'est plus surveillée correctement. ${a.ack_by ? "Prise en charge par " + esc(a.ack_by) + "." : "En attente de prise en charge."}`,
+           a.ack_by ? `<span class="pill normal">✓ Acquittée</span>` : `<button class="btn danger sm" onclick="openAck(${a.id})">Acquitter</button>`];
+  else if (a) ban = ["alerte", ICON.bad, `Alerte en cours depuis ${tFmt(a.start)}`,
+           `Gravité ×${esc(a.severity)} par rapport au seuil.${(a.occurrences || 1) > 1 ? ` Problème réapparu ${a.occurrences} fois : aggravation probable.` : ""} ${a.ack_by ? "Prise en charge par " + esc(a.ack_by) + "." : "En attente de prise en charge."}`,
            a.ack_by ? `<span class="pill normal">✓ Acquittée</span>` : `<button class="btn danger sm" onclick="openAck(${a.id})">Acquitter</button>`];
   else if (k === "attention") ban = ["attention", ICON.warn, "Comportement inhabituel",
            "La machine dépasse tout ce qui a été observé en fonctionnement normal, sans atteindre le seuil d'alerte. Surveillance renforcée conseillée.", ""];
   else ban = ["normal", ICON.ok, "Fonctionnement normal", "Tous les capteurs sont dans la plage apprise. Aucune action requise.", ""];
+  if (a && k !== "off") ban[4] = `<button class="btn primary sm" onclick='openAssistant(${esc(JSON.stringify(m.machine))}, ${a.id})'>Diagnostiquer</button>` + ban[4];
   setHTML($("banner"), `<div class="banner ${ban[0]}"><div class="bi">${ban[1]}</div><div><h4>${ban[2]}</h4><p>${ban[3]}</p></div><div class="ba">${ban[4]}</div></div>`);
 
   // capteurs en cause
@@ -536,7 +842,8 @@ function renderDetail() {
 
   // vérifications recommandées (2 premiers capteurs en cause, sans doublon)
   const steps = [];
-  causes.filter(s => s.share >= 0.15).slice(0, 2).forEach(s => (CHECKS[s.sensor] || []).forEach(([t, n]) => {
+  if (a && k !== "off" && a.frozen?.length) SENSOR_CHECKS.forEach(([t, n]) => steps.push([t, n, "capteur figé"]));
+  else causes.filter(s => s.share >= 0.15).slice(0, 2).forEach(s => (CHECKS[s.sensor] || []).forEach(([t, n]) => {
     if (!steps.some(x => x[0] === t)) steps.push([t, n, splitLabel(s.label)[0]]);
   }));
   setHTML($("checks"), steps.length ? `<div class="checks"><div class="ct">
@@ -546,14 +853,98 @@ function renderDetail() {
     `</ol></div>` : "");
 
   const t = m.trained || {};
+  const learned = (t.modes || []).filter(x => x.learned).map(x => x.name.replace(/^régime \d+ /, "").replace(/[()]/g, ""));
   setHTML($("facts"), [
     ["Mesures reçues", (m.readings || 0).toLocaleString("fr-FR")],
-    ["Modèle appris sur", t.rows ? `${t.rows} mesures` : "–"],
+    ["Modèle appris sur", t.rows ? (t.rows >= 3600 ? `${(t.rows / 3600).toFixed(1).replace(".", ",")} h` : `${Math.round(t.rows / 60)} min`) + " de marche" : "–"],
+    ["Régimes reconnus", learned.length ? learned.join(" · ") + (t.stopped_rows ? " · arrêt" : "") : "–"],
     ["Sensibilité", { sensible: "Sensible", equilibre: "Équilibrée", precis: "Précise" }[m.sensitivity] || m.sensitivity],
-    ["Alertes (total)", m.alerts_total],
   ].map(([l, v]) => `<div><small>${l}</small><b class="num">${esc(v)}</b></div>`).join(""));
+  // moins de 30 min d'apprentissage : les régimes de marche ne peuvent pas être séparés (mesuré)
+  const short = t.rows && t.rows < 1800 && k !== "learn";
+  setHTML($("mnote"), short ? `<div class="note" style="border-color:color-mix(in srgb, var(--warn) 45%, transparent);background:var(--warn-soft)">
+    <b>Apprentissage court (${Math.round(t.rows / 60)} min).</b> Si cette machine change de charge ou s'arrête, l'IA n'a pas eu le temps
+    d'apprendre ses différents régimes et peut donner de fausses alertes. Conseil : <b>Réglages</b> → au moins 30 min (idéal : quelques heures couvrant
+    une journée de production), puis <b>Réapprendre</b>.</div>` : "");
 
-  renderScore(); renderSensors(); renderAlerts();
+  renderScore(); renderSensors(); renderAlerts(); renderForecast();
+}
+
+/* ============ Prévision de panne ============ */
+const fmtDays = d => d == null ? "?" : d < 1 ? `${Math.max(1, Math.round(d * 24))} h`
+  : d < 10 ? `${d.toFixed(1).replace(".", ",")} jours` : `${Math.round(d)} jours`;
+
+function forecastMsg(cls, icon, title, text) {
+  return `<div class="fc-msg"><div class="bi" style="background:var(--${cls})">${icon}</div><div><h4>${title}</h4><p>${text}</p></div></div>`;
+}
+
+function renderForecast() {
+  const f = current.forecast, body = $("fcBody");
+  $("fcHint").textContent = f && f.buckets ? `tendance sur ${f.buckets} h d'historique` : "";
+  if (!f || f.status === "collecte" || current.state === "apprentissage" || current.state === "entraîné") {
+    const n = f?.buckets || 0, need = f?.needed || 12;
+    setHTML(body, forecastMsg("learn", ICON.learn, "Prévision en préparation",
+      `Il faut au moins ${need} h d'historique pour mesurer une tendance (${n} / ${need} h).` +
+      `<div class="progress"><i style="width:${Math.min(100, 100 * n / need)}%"></i></div>`));
+    return;
+  }
+  if (f.status === "indisponible") {
+    setHTML(body, forecastMsg("off", ICON.off, "Prévision indisponible", "Modèle créé avant cette fonction : cliquez sur « Réapprendre » pour l'activer."));
+    return;
+  }
+  if (f.status === "stable") {
+    setHTML(body, forecastMsg("ok", ICON.ok, "Aucune panne prévisible à ce jour",
+      "Aucun indicateur ne se dégrade progressivement. Une casse soudaine sans signe avant-coureur reste possible : la surveillance en temps réel s'en charge."));
+    return;
+  }
+  if (f.status === "limite") {
+    setHTML(body, forecastMsg("bad", ICON.bad, `${esc(splitLabel(f.label)[0])} a atteint sa limite critique`,
+      `Valeur ${fmtVal(f.value)} pour une limite de ${fmtVal(f.limit)} ${esc(splitLabel(f.label)[1])} : la panne est imminente ou en cours. Intervention immédiate.`));
+    return;
+  }
+  const [name, unit] = splitLabel(f.label), soon = f.eta_days < 3;
+  const when = new Date(f.failure_at).toLocaleString("fr-FR", {weekday: "long", day: "numeric", month: "long", hour: "2-digit"}).replace(":00", " h");
+  const range = f.eta_high_days == null ? `au plus tôt dans ${fmtDays(f.eta_low_days)}` : `entre ${fmtDays(f.eta_low_days)} et ${fmtDays(f.eta_high_days)}`;
+  const sign = f.rate_per_day > 0 ? "+" : "";
+  const others = (f.others || []).map(o => `${esc(splitLabel(o.label)[0])} (~${fmtDays(o.eta_days)})`).join(", ");
+  setHTML(body, `<div class="fc">
+    <div>
+      <div class="eta">Panne probable dans<b class="${soon ? "soon" : ""} num">${fmtDays(f.eta_days)}</b></div>
+      <div class="range">${range} · vers ${esc(when)}</div>
+      <div class="why">
+        <div><span>Indicateur :</span> <b>${esc(name)}</b> ${fmtVal(f.value)} ${esc(unit)} → limite ${fmtVal(f.limit)} ${esc(unit)}</div>
+        <div><span>Vitesse :</span> ${sign}${fmtVal(f.rate_per_day)} ${esc(unit)} par jour · dégradation ${esc(f.model)}</div>
+        ${others ? `<div><span>Aussi en dérive :</span> ${others}</div>` : ""}
+        <div><span>Prudence :</span> estimation par tendance. Sur de vrais roulements, la dégradation s'accélère souvent dans les 1 à 3 derniers jours : la casse peut arriver plus tôt.</div>
+        <div><span>Conseil :</span> planifier l'intervention ${soon ? "<b>immédiatement</b>" : "avant " + fmtDays(f.eta_low_days)}, pendant un arrêt programmé.</div>
+      </div>
+    </div>
+    <div>${forecastChart(f, unit)}</div></div>`);
+}
+
+function forecastChart(f, unit) {
+  const W = 600, H = 170, P = 4;
+  const hist = (f.series || []).map(([t, v]) => [new Date(t).getTime(), v]);
+  const proj = (f.projection || []).map(([t, v]) => [new Date(t).getTime(), v]);
+  if (hist.length < 2) return "";
+  const all = hist.concat(proj), t0 = all[0][0], t1 = all[all.length - 1][0];
+  const ys = all.map(p => p[1]).concat([f.limit]);
+  let lo = Math.min(...ys), hi = Math.max(...ys); const pad = (hi - lo) * 0.12 || 1; lo -= pad; hi += pad;
+  const x = t => P + (W - 2 * P) * (t - t0) / Math.max(t1 - t0, 1), y = v => H - 18 - (H - 26) * (v - lo) / (hi - lo);
+  const path = pts => pts.map((p, i) => `${i ? "L" : "M"}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join("");
+  const now = hist[hist.length - 1][0], d = ms => new Date(ms).toLocaleDateString("fr-FR", {day: "2-digit", month: "2-digit"});
+  return `<svg viewBox="0 0 ${W} ${H}">
+    <line x1="0" x2="${W}" y1="${y(f.limit)}" y2="${y(f.limit)}" stroke="var(--bad)" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/>
+    <text x="${W - 4}" y="${y(f.limit) - 5}" text-anchor="end" font-size="11" fill="var(--bad)">limite ${fmtVal(f.limit)} ${esc(unit)}</text>
+    <line x1="${x(now)}" x2="${x(now)}" y1="0" y2="${H - 18}" stroke="var(--text-3)" stroke-dasharray="2 4" vector-effect="non-scaling-stroke"/>
+    <path d="${path(hist)}" fill="none" stroke="var(--brand)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    <path d="${path(proj)}" fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="7 5" vector-effect="non-scaling-stroke"/>
+    <circle cx="${x(t1)}" cy="${y(f.limit)}" r="5" fill="var(--bad)"/>
+    <text x="${P}" y="${H - 3}" font-size="11" fill="var(--text-3)">${d(t0)}</text>
+    <text x="${x(now)}" y="${H - 3}" font-size="11" fill="var(--text-3)" text-anchor="middle">aujourd'hui</text>
+    <text x="${W - P}" y="${H - 3}" font-size="11" fill="var(--bad)" text-anchor="end">panne ${d(t1)}</text>
+  </svg>
+  <div class="legend" style="margin-top:4px"><span><i style="background:var(--brand)"></i>Moyenne horaire mesurée</span><span><i style="background:var(--warn)"></i>Tendance prolongée</span><span><i style="background:var(--bad)"></i>Limite critique</span></div>`;
 }
 
 /* ============ Graphique du score ============ */
@@ -651,7 +1042,7 @@ function renderAlerts() {
     alerts.map(a => {
       const d = a.end ? dur(Math.round((new Date(a.end) - new Date(a.start)) / 1000)) : "—";
       return `<tr><td class="num">${dFmt(a.start)}</td><td class="num">${d}</td>
-        <td><span class="sev ${a.severity >= 3 ? "hi" : "md"} num">×${esc(a.severity)}</span></td>
+        <td><span class="sev ${a.severity >= 3 ? "hi" : "md"} num">×${esc(a.severity)}</span>${(a.occurrences || 1) > 1 ? `<div class="faint" style="font-size:11.5px;margin-top:3px">réapparue ${a.occurrences} fois</div>` : ""}</td>
         <td><div class="chips">${(a.top_sensors || []).map(s => `<span class="chip">${esc(splitLabel(s.label)[0])} ${Math.round(s.share * 100)} %</span>`).join("")}</div></td>
         <td>${a.end ? '<span class="pill off">Terminée</span>' : pill("alerte").replace("Alerte", "En cours")}</td>
         <td>${a.ack_by ? `<div class="acked"><span class="avatar">${esc(initials(a.ack_by))}</span><div><b>${esc(a.ack_by)}</b><div class="faint num" style="font-size:12px">${dFmt(a.ack_at)}</div></div></div>`
@@ -663,36 +1054,73 @@ function renderAlerts() {
 let ackId = null;
 function openAck(id) {
   ackId = id;
-  const a = (current.alerts || []).find(x => x.id === id);
-  $("ackText").textContent = a ? `Alerte du ${dFmt(a.start)} sur ${current.machine}, gravité ×${a.severity}.` : "";
-  $("ackName").value = store.get("maintenai-tech") || "";
-  $("ackDlg").showModal(); $("ackName").focus();
+  const a = (current.alerts || []).find(x => x.id === id) || (current.open_alert?.id === id ? current.open_alert : null);
+  $("ackText").textContent = a ? `Alerte du ${dFmt(a.start)} sur ${title(current)}, gravité ×${a.severity}.` : "";
+  $("ackWho").textContent = me ? me.name : "";
+  $("ackDlg").showModal();
 }
 $("ackDlg").addEventListener("close", async () => {
   if ($("ackDlg").returnValue !== "ok" || ackId == null) return;
-  const name = $("ackName").value.trim(); store.set("maintenai-tech", name);
   try {
-    await api(`/api/machines/${encodeURIComponent(selected)}/alerts/${ackId}/ack`,
-              {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({by: name})});
-    toast("Alerte acquittée", `Prise en charge par ${name}.`, "ok");
-  } catch (e) { toast("Échec de l'acquittement", e.message); }
+    await post(`/api/machines/${encodeURIComponent(selected)}/alerts/${ackId}/ack`);
+    toast("Alerte acquittée", `Prise en charge par ${me.name}.`, "ok");
+  } catch (e) { if (!(e instanceof AuthNeeded)) toast("Échec de l'acquittement", e.message); }
   refresh();
 });
-$("retrainBtn").onclick = () => { $("retrainText").textContent = `Machine : ${selected}.`; $("retrainDlg").showModal(); };
+$("retrainBtn").onclick = () => { $("retrainText").textContent = `Machine : ${title(current)}.`; $("retrainDlg").showModal(); };
 $("retrainDlg").addEventListener("close", async () => {
   if ($("retrainDlg").returnValue !== "ok") return;
-  try { await api(`/api/machines/${encodeURIComponent(selected)}/retrain`, {method: "POST"}); toast("Réapprentissage lancé", `${selected} apprend son nouveau fonctionnement normal.`, "ok"); }
-  catch (e) { toast("Échec", e.message); }
+  try { await post(`/api/machines/${encodeURIComponent(selected)}/retrain`); toast("Réapprentissage lancé", `${title(current)} apprend son nouveau fonctionnement normal.`, "ok"); }
+  catch (e) { if (!(e instanceof AuthNeeded)) toast("Échec", e.message); }
   refresh();
 });
+
+// réglages d'une machine
+$("msetBtn").onclick = () => {
+  const s = current.settings || {}, f = $("msetForm");
+  $("msetId").textContent = current.machine;
+  f.name.value = s.name || ""; f.location.value = s.location || "";
+  f.sensitivity.value = current.sensitivity || s.sensitivity || "equilibre";
+  f.learn.value = Math.round((s.learn || 400) / 60);
+  const mine = s.limits || {}, def = s.effective_limits || {};
+  const sensors = current.sensors.length ? current.sensors : Object.keys(def);
+  $("limitsBody").innerHTML = sensors.map(x => {
+    const own = mine[x] || [null, null], d = (s.default_limits || {})[x] || def[x] || [null, null];
+    const cell = (i) => `<input type="number" step="any" data-s="${esc(x)}" data-i="${i}" value="${own[i] ?? ""}" placeholder="${d[i] == null ? "aucune" : fmtVal(d[i])}">`;
+    return `<tr><td>${esc(current.labels[x] || x)}</td><td>${cell(0)}</td><td>${cell(1)}</td></tr>`;
+  }).join("");
+  $("msetDlg").showModal();
+};
+$("msetDlg").addEventListener("close", async () => {
+  if ($("msetDlg").returnValue !== "ok") return;
+  const f = $("msetForm"), limits = {};
+  $("limitsBody").querySelectorAll("input").forEach(i => {
+    if (i.value === "") return;
+    limits[i.dataset.s] = limits[i.dataset.s] || [null, null];
+    limits[i.dataset.s][+i.dataset.i] = Number(i.value);
+  });
+  try {
+    await post(`/api/machines/${encodeURIComponent(selected)}/settings`, {name: f.name.value, location: f.location.value,
+      sensitivity: f.sensitivity.value, learn: Math.round(Number(f.learn.value) * 60), limits});
+    toast("Réglages enregistrés", title(current), "ok");
+  } catch (e) { if (!(e instanceof AuthNeeded)) toast("Réglages refusés", e.message); }
+  refresh();
+});
+
+function confirmBox(t, text, ok = "Confirmer") {
+  $("confirmTitle").textContent = t; $("confirmText").textContent = text; $("confirmOk").textContent = ok;
+  $("confirmDlg").returnValue = ""; $("confirmDlg").showModal();
+  return new Promise(res => $("confirmDlg").addEventListener("close", () => res($("confirmDlg").returnValue === "ok"), {once: true}));
+}
+
 $("exportBtn").onclick = () => {
   const alerts = current?.alerts || [];
   if (!alerts.length) { toast("Rien à exporter", "Aucune alerte pour cette machine.", "ok"); return; }
   downloadCSV(`alertes_${current.machine}_${new Date().toISOString().slice(0, 10)}.csv`,
-    [["Machine", "Début", "Fin", "Durée (s)", "Gravité", "Capteurs en cause", "Acquittée par", "Acquittée le"]].concat(alerts.map(a => [
-      current.machine, dFmt(a.start), a.end ? dFmt(a.end) : "en cours",
+    [["Machine", "Début", "Fin", "Durée (s)", "Gravité", "Réapparitions", "Capteurs en cause", "Acquittée par", "Acquittée le"]].concat(alerts.map(a => [
+      title(current), dFmt(a.start), a.end ? dFmt(a.end) : "en cours",
       a.end ? Math.round((new Date(a.end) - new Date(a.start)) / 1000) : "",
-      String(a.severity).replace(".", ","),
+      String(a.severity).replace(".", ","), a.occurrences || 1,
       (a.top_sensors || []).map(s => `${splitLabel(s.label)[0]} ${Math.round(s.share * 100)} %`).join(", "),
       a.ack_by || "", a.ack_by ? dFmt(a.ack_at) : ""])));
 };
@@ -702,6 +1130,413 @@ $("filters").onclick = e => {
   filter = b.dataset.f; document.querySelectorAll("#filters button").forEach(x => x.classList.toggle("on", x === b)); renderFleet();
 };
 
+/* ============ Vues ============ */
+const VIEWS = {
+  monitor: ["Surveillance en temps réel", "Détection d'anomalies par IA · actualisation chaque seconde"],
+  report: ["Rapport de maintenance", "Disponibilité, alertes et réactivité de l'équipe"],
+  settings: ["Réglages", "Notifications, comptes, capteurs et documentation"],
+  assistant: ["Assistant de diagnostic", "Décrivez le problème : l'assistant vous guide, question par question, jusqu'à la réparation"],
+};
+function setView(v) {
+  view = v;
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.view === v));
+  $("monitorView").hidden = v !== "monitor"; $("reportView").hidden = v !== "report"; $("settingsView").hidden = v !== "settings"; $("assistantView").hidden = v !== "assistant";
+  [$("pageTitle").textContent, $("pageSub").textContent] = VIEWS[v];
+  if (v === "report") loadReport();
+  if (v === "settings") loadSettings();
+  if (v === "assistant") loadAssistant();
+}
+$("nav").onclick = e => { const b = e.target.closest("button"); if (b) setView(b.dataset.view); };
+
+/* ============ Assistant de diagnostic ============ */
+let asess = null, abusy = false, aStartMachine = null;
+const QUICK = ["La pompe vibre", "Bruit anormal", "Débit faible", "Fuite", "Le moteur chauffe", "Le disjoncteur saute", "Ne démarre pas"];
+const md = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
+
+async function loadAssistant() {
+  api("/api/assistant/status").then(st => {
+    const docs = st.manuals?.length ? ` · ${st.manuals.length} manuel(s) constructeur` : "";
+    $("aLlm").textContent = (st.llm ? `· IA locale ${st.model} active pour les questions libres` : "· diagnostic guidé (IA locale non lancée)") + docs;
+  }).catch(() => {});
+  loadInterventions();
+  if (!asess && !abusy) renderWelcome();
+}
+
+async function loadInterventions() {
+  let list = [];
+  try { list = (await api("/api/interventions")).interventions; } catch (e) { return; }
+  setHTML($("aHist"), list.length ? list.slice(0, 8).map(i => `<div class="iv">
+      <b>${i.resolved ? "✅ " + esc(i.cause_label) : "⚠️ Non résolu"}</b>
+      <span class="muted">${esc(i.machine || "machine non précisée")} · ${esc(i.user_name || "")} · ${new Date(i.closed_at * 1000).toLocaleString("fr-FR", {day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit"})}</span>
+      <div class="faint">${esc((i.symptoms || []).join(", "))}${i.checks?.length ? ` · ${i.checks.length} vérification(s)` : ""}</div></div>`).join("")
+    : `<div class="faint" style="font-size:13px">Aucune intervention enregistrée. Chaque diagnostic terminé apparaît ici, et sert aux suivants sur la même machine.</div>`);
+}
+
+function renderWelcome() {
+  asess = null;
+  const sel = aStartMachine ?? (selected || "");
+  const opts = `<option value="">Autre machine / non surveillée</option>` + fleet.map(m =>
+    `<option value="${esc(m.machine)}"${m.machine === sel ? " selected" : ""}>${esc(title(m))}${m.open_alert ? " · en alerte" : ""}</option>`).join("");
+  $("aThread").innerHTML = `<div class="welcome">
+    <h3>Quel est le problème ?</h3>
+    <p>Décrivez ce que vous constatez, avec vos mots. L'assistant vous pose ensuite une question à la fois, puis vous donne la cause probable, la réparation et les consignes de sécurité.</p>
+    <label class="field">Machine<select id="aSel">${opts}</select></label>
+    <textarea id="aDesc" maxlength="2000" placeholder="Ex. : la pompe vibre et fait un bruit de gravier depuis ce matin"></textarea>
+    <div class="chips">${QUICK.map(q => `<span class="chip" role="button" tabindex="0">${esc(q)}</span>`).join("")}</div>
+    <div><button class="btn primary" id="aGo">Commencer le diagnostic</button></div></div>`;
+  $("aThread").querySelectorAll(".welcome .chip").forEach(c => c.onclick = () => {
+    const t = $("aDesc"); t.value = (t.value ? t.value.replace(/\s*$/, ", ") : "") + c.textContent.toLowerCase(); t.focus();
+  });
+  $("aGo").onclick = () => {
+    const machine = $("aSel").value || null, text = $("aDesc").value.trim();
+    const m = fleet.find(x => x.machine === machine);
+    if (!text && !(m && m.open_alert)) { $("aDesc").focus(); $("aDesc").placeholder = "Décrivez d'abord le problème (ou choisissez une machine en alerte)."; return; }
+    aStart(machine, null, text);
+  };
+  setHTML($("aChoices"), ""); $("aStop").hidden = true; $("aMachine").hidden = true;
+  $("aInput").disabled = $("aSend").disabled = true;
+  renderHyp(null);
+}
+
+function openAssistant(machine, alert) {
+  setView("assistant");
+  aStart(machine, alert, "");
+}
+
+let typingTimer = null;
+function typing(on) {
+  const old = $("aThread").querySelector(".typing-msg");
+  if (old) old.remove();
+  clearTimeout(typingTimer);
+  if (on) {
+    $("aThread").insertAdjacentHTML("beforeend", `<div class="msg bot typing-msg"><span class="typing"><i></i><i></i><i></i></span><span class="faint typing-note"></span></div>`);
+    scrollThread();
+    typingTimer = setTimeout(() => {
+      const note = $("aThread").querySelector(".typing-note");
+      if (note) { note.textContent = " L'IA locale rédige une réponse (20 à 40 s, sans internet)…"; scrollThread(); }
+    }, 3000);
+  }
+}
+const scrollThread = () => { const t = $("aThread"); t.scrollTop = t.scrollHeight; };
+
+async function aStart(machine, alert, text) {
+  if (abusy) return;
+  abusy = true; aStartMachine = machine;
+  $("aThread").innerHTML = text ? `<div class="msg me">${esc(text)}</div>` : ""; typing(true);
+  try { asess = await post("/api/assistant/start", {machine, alert, text}); renderSession(); }
+  catch (e) { if (!(e instanceof AuthNeeded)) { toast("Assistant indisponible", e.message, "bad"); renderWelcome(); } }
+  finally { abusy = false; typing(false); }
+}
+
+async function aSend(text) {
+  text = String(text || "").trim();
+  if (!asess || abusy || !text) return;
+  abusy = true; $("aInput").value = ""; setHTML($("aChoices"), "");
+  $("aThread").insertAdjacentHTML("beforeend", `<div class="msg me">${esc(text)}</div>`); typing(true);
+  try {
+    asess = await post(`/api/assistant/${asess.id}/reply`, {text});
+    renderSession();
+    if (["done", "escalate"].includes(asess.stage)) loadInterventions();
+  } catch (e) {
+    if (e.status === 404) { toast("Diagnostic expiré", "Recommencez un nouveau diagnostic."); renderWelcome(); }
+    else if (!(e instanceof AuthNeeded)) toast("Pas de réponse", e.message, "bad");
+  } finally { abusy = false; typing(false); if (asess) $("aInput").focus(); }
+}
+
+function similarHTML(cases, n) {
+  if (!cases || !cases.length) return n ? `<div class="refs"><b>📋 Historique de l'usine :</b> cette cause apparaît ${n} fois sur cette machine.</div>` : "";
+  return `<div class="refs"><b>📋 Cas similaires dans votre historique${n ? ` (cette cause : ${n} fois sur cette machine)` : ""} :</b>${cases.map(c => `<div class="maker">
+    <span class="num">${esc(String(c.date || "").slice(0, 10) || "date ?")}</span> · <b>${esc(c.machine || "machine ?")}</b> — ${esc(c.problem || "")}
+    ${c.action ? `<div class="faint">→ ${c.cause ? "cause : " + esc(c.cause) + " · " : ""}action : ${esc(c.action)}</div>` : (c.cause ? `<div class="faint">→ cause : ${esc(c.cause)}</div>` : "")}</div>`).join("")}</div>`;
+}
+
+function makerHTML(maker) {
+  if (!maker || !maker.length) return "";
+  return `<div class="refs"><b>✅ Confirmé par le constructeur :</b>${maker.map(r => `<div class="maker"><a href="/api/manuals/${encodeURIComponent(r.source)}#page=${r.page}" target="_blank" rel="noopener">${esc(r.title)} · page ${r.page}</a><div class="faint">Défaut « ${esc(r.fault)} » → cause « ${esc(r.cause)} » → remède « ${esc(r.remedy)} »</div></div>`).join("")}</div>`;
+}
+
+function refsHTML(refs, head) {
+  if (!refs || !refs.length) return "";
+  return `<div class="refs"><b>${head}</b>${refs.map(r => `<details><summary><a href="/api/manuals/${encodeURIComponent(r.source)}#page=${r.page}" target="_blank" rel="noopener">${esc(r.title)} · page ${r.page}</a></summary><div class="faint">${esc(r.text)}…</div></details>`).join("")}</div>`;
+}
+
+function msgHTML(m) {
+  if (m.role !== "assistant") return `<div class="msg me">${esc(m.text)}</div>`;
+  if (m.kind === "proposal" && m.steps) {
+    const [head, ...why] = m.text.split("\n");
+    return `<div class="msg bot prop"><span class="tag">Diagnostic</span>${md(head)}${why.length ? `<div class="why">${md(why.join(" "))}</div>` : ""}
+      <div style="margin-top:10px;font-weight:650">Que faire :</div><ol>${m.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+      <div class="safety">⚠️ <b>Sécurité :</b> ${esc(m.safety)}</div>
+      ${similarHTML(m.similar, m.factory_count)}
+      ${makerHTML(m.maker)}
+      ${refsHTML(m.refs, "📖 Voir aussi dans les manuels :")}
+      ${m.cases ? `<div class="refs"><b>🔧 Cas réels :</b> ${m.cases.count.toLocaleString("fr-FR")} ordres de travail de techniciens sur ce type de problème (sur ${m.cases.total.toLocaleString("fr-FR")} ordres concernant des pompes${m.cases.examples.length ? `, ex. ${m.cases.examples.map(e => `« ${esc(e)} »`).join(", ")}` : ""}).<div class="faint">${esc(m.cases.source)}</div></div>` : ""}
+      <div class="faint" style="font-size:12.5px;margin-top:8px">Durée indicative : ${m.minutes >= 60 ? (m.minutes / 60).toString().replace(".", ",") + " h" : m.minutes + " min"} · ${esc(m.ask || "")}</div></div>`;
+  }
+  const cls = {question: "q", llm: "llm", done: "ok", escalate: "esc"}[m.kind] || "";
+  const tag = m.kind === "question" ? `<span class="tag">Question ${m.step || ""}</span>` : m.kind === "llm" ? `<span class="tag">Réponse de l'IA locale · à vérifier</span>` : "";
+  const help = m.help ? `<details><summary>Comment vérifier ?</summary>${esc(m.help)}</details>` : "";
+  return `<div class="msg bot ${cls}">${tag}${md(m.text)}${help}${refsHTML(m.refs, "📖 Pages utiles des manuels :")}</div>`;
+}
+
+function renderSession() {
+  const s = asess; if (!s) return;
+  $("aThread").innerHTML = s.messages.map(msgHTML).join("");
+  const over = ["done", "escalate"].includes(s.stage);
+  setHTML($("aChoices"), (s.choices || []).map(c => `<button class="btn sm${/^(oui|non)\b/i.test(c) ? "" : ""}" data-c="${esc(c)}">${esc(c)}</button>`).join("") +
+    (over ? `<button class="btn primary sm" data-new="1">Nouveau diagnostic</button>` : ""));
+  $("aChoices").querySelectorAll("button").forEach(b => b.onclick = () => b.dataset.new ? (aStartMachine = null, renderWelcome()) : aSend(b.dataset.c));
+  $("aInput").disabled = $("aSend").disabled = over;
+  $("aStop").hidden = over;
+  $("aMachine").hidden = !s.machine_name; $("aMachine").textContent = s.machine_name || "";
+  renderHyp(s);
+  scrollThread();
+}
+
+function renderHyp(s) {
+  if (!s || !s.symptoms.length) {
+    $("aQn").textContent = "";
+    setHTML($("aHyp"), `<div class="faint" style="font-size:13px">Les causes possibles apparaissent ici, et se précisent à chaque réponse.</div>`); return;
+  }
+  $("aQn").textContent = s.questions ? `${s.questions} question${s.questions > 1 ? "s" : ""}` : "";
+  setHTML($("aHyp"), `<div class="chips" style="margin-bottom:4px">${s.symptoms.map(x => `<span class="chip">${esc(x.label)}${x.from === "capteurs" ? " · capteurs" : ""}</span>`).join("")}</div>
+    <div class="hyp">${s.hypotheses.map((h, i) => `<div class="${i === 0 ? "lead" : ""}"><div class="row"><span>${esc(h.label)}</span><b class="num">${Math.round(h.p * 100)} %</b></div>
+    <div class="bar"><i style="width:${Math.max(2, Math.round(h.p * 100))}%"></i></div></div>`).join("")}</div>`);
+}
+
+$("aForm").onsubmit = e => { e.preventDefault(); aSend($("aInput").value); };
+$("aNew").onclick = () => { if (asess && !["done", "escalate"].includes(asess.stage)) post(`/api/assistant/${asess.id}/close`).then(loadInterventions).catch(() => {}); aStartMachine = null; renderWelcome(); };
+$("aStop").onclick = async () => {
+  if (!asess || abusy) return;
+  try { asess = await post(`/api/assistant/${asess.id}/close`); renderSession(); loadInterventions(); } catch (e) { /* déjà fermé */ }
+};
+
+/* ============ Rapport ============ */
+let report = null;
+const pct = v => v == null ? "–" : `${String(v).replace(".", ",")} %`;
+async function loadReport() {
+  try { report = await api(`/api/report?days=${$("repDays").value}`); } catch (e) { if (!(e instanceof AuthNeeded)) toast("Rapport indisponible", e.message); return; }
+  const ms = report.machines;
+  $("repSub").textContent = `Du ${new Date(report.since).toLocaleDateString("fr-FR")} au ${new Date(report.generated_at).toLocaleDateString("fr-FR")} · ${ms.length} machine(s)`;
+  const sum = (f) => ms.reduce((n, m) => n + (f(m) || 0), 0);
+  const nAlerts = sum(m => m.alerts), nAck = sum(m => m.acknowledged);
+  const acks = ms.filter(m => m.mean_ack_min != null);
+  const kpi = (v, l, color) => `<div class="card kpi"><div><div class="v num" style="color:${color || "var(--text)"}">${v}</div><div class="l">${l}</div></div></div>`;
+  setHTML($("repKpis"),
+    kpi(ms.length, "Machines") + kpi(String(+sum(m => m.hours_measured).toFixed(1)).replace(".", ","), "Heures surveillées") +
+    kpi(nAlerts, "Alertes", nAlerts ? "var(--bad)" : null) + kpi(nAlerts ? Math.round(100 * nAck / nAlerts) + " %" : "–", "Alertes prises en charge") +
+    kpi(acks.length ? (acks.reduce((n, m) => n + m.mean_ack_min, 0) / acks.length).toFixed(0) + " min" : "–", "Délai moyen de prise en charge") +
+    kpi(ms.filter(m => m.forecast).length, "Pannes prévues", ms.some(m => m.forecast) ? "var(--warn)" : null));
+  setHTML($("repTable"), ms.length ? `<table><thead><tr><th>Machine</th><th>Surveillée</th><th>Disponibilité</th><th>Temps en alerte</th><th>Santé moyenne</th>
+    <th>Alertes</th><th>Prise en charge</th><th>Durée moy. alerte</th><th>À signaler</th></tr></thead><tbody>` + ms.map(m => `<tr>
+      <td><b>${esc(m.name)}</b>${m.location ? `<div class="faint" style="font-size:12px">${esc(m.location)}</div>` : ""}</td>
+      <td class="num">${String(m.hours_measured).replace(".", ",")} h</td><td class="num">${pct(m.running_pct)}</td><td class="num">${pct(m.alert_pct)}</td>
+      <td class="num" style="color:${healthColor(m.mean_health)}">${m.mean_health == null ? "–" : Math.round(m.mean_health) + " %"}</td>
+      <td class="num">${m.alerts}</td><td class="num">${m.alerts ? `${m.acknowledged}/${m.alerts}` : "–"}${m.mean_ack_min != null ? ` · ${m.mean_ack_min} min` : ""}</td>
+      <td class="num">${m.mean_alert_min != null ? m.mean_alert_min + " min" : "–"}</td>
+      <td style="font-size:12.5px">${[m.forecast ? "📉 " + esc(m.forecast) : "", m.frozen_sensors.length ? "Capteur figé : " + esc(m.frozen_sensors.map(s => splitLabel((fleet[0]?.labels || {})[s] || s)[0]).join(", ")) : ""].filter(Boolean).join("<br>") || '<span class="faint">–</span>'}</td>
+    </tr>`).join("") + "</tbody></table>" : `<div class="muted" style="padding:20px;text-align:center">Aucune machine.</div>`);
+}
+$("repDays").onchange = loadReport;
+$("repPrint").onclick = () => window.print();
+$("repCsv").onclick = () => {
+  if (!report) return;
+  const n = v => v == null ? "" : String(v).replace(".", ",");
+  downloadCSV(`rapport_maintenance_${new Date().toISOString().slice(0, 10)}.csv`,
+    [["Machine", "Emplacement", "Heures surveillées", "Disponibilité (%)", "Temps en alerte (%)", "Santé moyenne (%)", "Alertes", "Acquittées",
+      "Délai moyen de prise en charge (min)", "Durée moyenne d'alerte (min)", "Prévision"]].concat(report.machines.map(m => [
+      m.name, m.location, n(m.hours_measured), n(m.running_pct), n(m.alert_pct), n(m.mean_health), m.alerts, m.acknowledged,
+      n(m.mean_ack_min), n(m.mean_alert_min), m.forecast || ""])));
+};
+
+/* ============ Réglages ============ */
+function fillForm(form, data, prefix = "") {
+  Object.entries(data).forEach(([k, v]) => {
+    if (v && typeof v === "object" && !Array.isArray(v)) return fillForm(form, v, prefix + k + ".");
+    const el = form.elements[prefix + k]; if (!el) return;
+    if (el.type === "checkbox") el.checked = !!v; else el.value = Array.isArray(v) ? v.join(", ") : (v ?? "");
+  });
+}
+function readForm(form) {
+  const out = {};
+  [...form.elements].forEach(el => {
+    if (!el.name) return;
+    const path = el.name.split("."), last = path.pop();
+    let o = out; path.forEach(p => o = o[p] = o[p] || {});
+    o[last] = el.type === "checkbox" ? el.checked : el.type === "number" ? Number(el.value) : el.value;
+  });
+  return out;
+}
+let docTimer = null;
+async function loadDocs() {
+  try {
+    const r = await api("/api/manuals"), st = r.status;
+    setHTML($("docTable"), r.documents.length ? `<table><thead><tr><th>Document</th><th>Pages</th><th>Extraits indexés</th><th>Taille</th><th></th></tr></thead><tbody>` +
+      r.documents.map(d => `<tr><td><a href="/api/manuals/${encodeURIComponent(d.source)}" target="_blank" rel="noopener">${esc(d.title)}</a></td>
+        <td class="num">${d.pages || "–"}</td><td class="num">${d.indexed ? d.chunks.toLocaleString("fr-FR") : '<span class="faint">en attente</span>'}</td>
+        <td class="num">${(d.size / 1048576).toFixed(1)} Mo</td>
+        <td style="text-align:right">${me?.role === "admin" ? `<button class="btn sm" data-rm="${esc(d.source)}" data-title="${esc(d.title)}">Retirer</button>` : ""}</td></tr>`).join("") +
+      "</tbody></table>" : `<div class="muted">Aucun manuel. Ajoutez les manuels PDF de vos machines : l'assistant citera leurs pages.</div>`);
+    const total = r.documents.reduce((n, d) => n + d.chunks, 0);
+    $("docHint").textContent = `${r.documents.length} document(s) · ${total.toLocaleString("fr-FR")} extraits · base vectorielle : ${st.vector_db}`;
+    $("docStatus").textContent = st.running ? `Indexation en cours… ${st.current || ""}` : (st.errors?.length ? "⚠ " + st.errors.join(" · ") : "");
+    $("docTable").querySelectorAll("[data-rm]").forEach(b => b.onclick = async () => {
+      if (!await confirmBox("Retirer ce manuel ?", `« ${b.dataset.title} » ne sera plus utilisé par l'assistant. Le fichier est conservé dans data/manuals/_retires.`, "Retirer")) return;
+      try { await post(`/api/manuals/${encodeURIComponent(b.dataset.rm)}/remove`); toast("Manuel retiré", b.dataset.title, "ok"); loadDocs(); }
+      catch (e) { if (!(e instanceof AuthNeeded)) toast("Retrait refusé", e.message); }
+    });
+    clearTimeout(docTimer);
+    if (st.running && view === "settings") docTimer = setTimeout(loadDocs, 2000);
+  } catch (e) { if (!(e instanceof AuthNeeded)) setHTML($("docTable"), `<div class="muted">Documentation indisponible : ${esc(e.message)}</div>`); }
+}
+$("docAdd").onclick = () => $("docFile").click();
+$("docFile").onchange = async () => {
+  const f = $("docFile").files[0]; $("docFile").value = "";
+  if (!f) return;
+  if (f.size > 80 * 1024 * 1024) return toast("Fichier trop gros", "80 Mo au plus.");
+  $("docStatus").textContent = `Envoi de ${f.name}…`;
+  try {
+    await api("/api/manuals/upload", {method: "POST", headers: {"Content-Type": "application/pdf", "X-Filename": encodeURIComponent(f.name)}, body: f});
+    toast("Manuel ajouté", `${f.name} : indexation en cours (environ 1 minute pour 50 pages).`, "ok"); loadDocs();
+  } catch (e) { if (!(e instanceof AuthNeeded)) { toast("Ajout refusé", e.message); $("docStatus").textContent = e.message; } }
+};
+
+let histTimer = null;
+async function loadHistory() {
+  try {
+    const r = await api("/api/history"), st = r.status;
+    setHTML($("histTable"), r.files.length ? `<table><thead><tr><th>Fichier importé</th><th>Ordres de travail</th><th>Machines</th><th>Période</th><th>Rattachés à une cause</th><th></th></tr></thead><tbody>` +
+      r.files.map(f => `<tr><td><b>${esc(f.file)}</b></td><td class="num">${f.rows.toLocaleString("fr-FR")}</td><td class="num">${f.machines}</td>
+        <td class="num">${f.first ? esc(String(f.first).slice(0, 10)) + " → " + esc(String(f.last).slice(0, 10)) : "–"}</td>
+        <td class="num">${Math.round(100 * f.mapped / Math.max(1, f.rows))} %</td>
+        <td style="text-align:right">${me?.role === "admin" ? `<button class="btn sm" data-hrm="${esc(f.file)}">Retirer</button>` : ""}</td></tr>`).join("") +
+      "</tbody></table>" : `<div class="muted">Aucun historique importé. C'est la donnée qui rend l'assistant expert de <b>votre</b> usine.</div>`);
+    const total = r.files.reduce((n, f) => n + f.rows, 0);
+    $("histHint").textContent = total ? `${total.toLocaleString("fr-FR")} ordres de travail · l'assistant y cherche des cas similaires` : "ordres de travail passés de l'usine";
+    $("histStatus").textContent = st.running ? `Import en cours… ${st.current || ""}` : (st.errors?.length ? "⚠ " + st.errors.join(" · ") :
+      (st.last ? `Dernier import : ${st.last.file}, ${st.last.rows} lignes, ${Math.round(100 * st.last.mapped / Math.max(1, st.last.rows))} % rattachées à une cause` : ""));
+    $("histTable").querySelectorAll("[data-hrm]").forEach(b => b.onclick = async () => {
+      if (!await confirmBox("Retirer cet historique ?", `Les ordres de travail de « ${b.dataset.hrm} » ne seront plus utilisés par l'assistant. Le fichier importé reste dans data/historique.`, "Retirer")) return;
+      try { await post("/api/history/remove", {file: b.dataset.hrm}); toast("Historique retiré", b.dataset.hrm, "ok"); loadHistory(); }
+      catch (e) { if (!(e instanceof AuthNeeded)) toast("Retrait refusé", e.message); }
+    });
+    clearTimeout(histTimer);
+    if (st.running && view === "settings") histTimer = setTimeout(loadHistory, 2000);
+  } catch (e) { if (!(e instanceof AuthNeeded)) setHTML($("histTable"), `<div class="muted">Historique indisponible : ${esc(e.message)}</div>`); }
+}
+$("histAdd").onclick = () => $("histFile").click();
+$("histFile").onchange = async () => {
+  const f = $("histFile").files[0]; $("histFile").value = "";
+  if (!f) return;
+  if (f.size > 60 * 1024 * 1024) return toast("Fichier trop gros", "60 Mo au plus.");
+  $("histStatus").textContent = `Lecture de ${f.name}…`;
+  try {
+    const r = await api("/api/history/upload", {method: "POST", headers: {"Content-Type": "application/octet-stream", "X-Filename": encodeURIComponent(f.name)}, body: f});
+    toast("Import lancé", `${r.rows.toLocaleString("fr-FR")} ordres de travail · colonnes reconnues : ${Object.entries(r.columns).map(([k, v]) => `${v} → ${k}`).join(", ")}`, "ok"); loadHistory();
+  } catch (e) { if (!(e instanceof AuthNeeded)) { toast("Import refusé", e.message); $("histStatus").textContent = e.message; } }
+};
+
+async function loadSettings() {
+  loadDocs(); loadHistory();
+  if (me?.role !== "admin") return;
+  try {
+    const [n, u, k, a] = await Promise.all([api("/api/settings/notifications"), api("/api/users"), api("/api/settings/device-key"), api("/api/audit")]);
+    $("notifEvents").innerHTML = Object.entries(n.events).map(([key, label]) =>
+      `<label class="check"><input type="checkbox" name="events.${key}">${esc(label)}</label>`).join("");
+    fillForm($("notifForm"), n.config);
+    renderUsers(u.users);
+    $("devKey").dataset.key = k.key; $("devKey").textContent = "••••••••••••••••"; $("keyShow").textContent = "Afficher";
+    $("devUrl").textContent = `${location.origin}/api/machines/<nom-machine>/readings`;
+    setHTML($("auditTable"), a.audit.length ? `<table><thead><tr><th>Date</th><th>Compte</th><th>Action</th><th>Détail</th></tr></thead><tbody>` +
+      a.audit.slice(0, 80).map(x => `<tr><td class="num" style="white-space:nowrap">${dFmt(x.at)}</td><td>${esc(x.user || "système")}</td><td>${esc(x.action)}</td><td class="faint" style="font-size:12px">${esc(x.detail || "")}</td></tr>`).join("") +
+      "</tbody></table>" : `<div class="muted">Aucune action enregistrée.</div>`);
+  } catch (e) { if (!(e instanceof AuthNeeded)) toast("Réglages indisponibles", e.message); }
+}
+function renderUsers(users) {
+  setHTML($("usersTable"), `<table><thead><tr><th>Nom</th><th>Identifiant</th><th>Rôle</th><th></th></tr></thead><tbody>` + users.map(u => `<tr>
+    <td><div class="acked"><span class="avatar">${esc(initials(u.name))}</span><b>${esc(u.name)}</b></div></td><td class="num">${esc(u.username)}</td><td>${ROLE[u.role] || esc(u.role)}</td>
+    <td style="text-align:right">${u.id === me.id ? '<span class="faint">vous</span>' : `<button class="btn sm" data-del="${u.id}" data-name="${esc(u.name)}">Supprimer</button>`}</td></tr>`).join("") + "</tbody></table>");
+  $("usersTable").querySelectorAll("[data-del]").forEach(b => b.onclick = async () => {
+    if (!await confirmBox("Supprimer ce compte ?", `${b.dataset.name} ne pourra plus se connecter. Son nom reste dans l'historique des alertes.`, "Supprimer")) return;
+    try { await post(`/api/users/${b.dataset.del}/delete`); toast("Compte supprimé", b.dataset.name, "ok"); loadSettings(); }
+    catch (e) { if (!(e instanceof AuthNeeded)) toast("Suppression refusée", e.message); }
+  });
+}
+$("notifForm").onsubmit = async e => {
+  e.preventDefault();
+  try { const r = await post("/api/settings/notifications", readForm($("notifForm"))); fillForm($("notifForm"), r.config); toast("Notifications enregistrées", "Les prochaines alertes seront envoyées.", "ok"); $("notifResult").textContent = ""; }
+  catch (err) { if (!(err instanceof AuthNeeded)) { $("notifResult").textContent = err.message; toast("Réglages refusés", err.message); } }
+};
+$("notifTest").onclick = async () => {
+  $("notifResult").textContent = "Envoi en cours…";
+  try {
+    await post("/api/settings/notifications", readForm($("notifForm")));
+    const r = await post("/api/settings/notifications/test");
+    $("notifResult").textContent = Object.entries(r.result).map(([k, v]) => `${k === "email" ? "E-mail" : "Webhook"} : ${v}`).join(" · ");
+  } catch (err) { if (!(err instanceof AuthNeeded)) $("notifResult").textContent = err.message; }
+};
+$("userForm").onsubmit = async e => {
+  e.preventDefault();
+  try { const r = await post("/api/users", readForm($("userForm"))); $("userForm").reset(); toast("Compte créé", `${r.user.name} (${ROLE[r.user.role]}) peut se connecter avec l'identifiant « ${r.user.username} ».`, "ok"); loadSettings(); }
+  catch (err) { if (!(err instanceof AuthNeeded)) toast("Création refusée", err.message); }
+};
+$("pwForm").onsubmit = async e => {
+  e.preventDefault();
+  try { await post("/api/auth/password", readForm($("pwForm"))); $("pwForm").reset(); toast("Mot de passe changé", "Vos autres sessions ont été déconnectées.", "ok"); }
+  catch (err) { if (!(err instanceof AuthNeeded)) toast("Changement refusé", err.message); }
+};
+$("keyShow").onclick = () => { const k = $("devKey"), shown = $("keyShow").textContent === "Masquer"; k.textContent = shown ? "••••••••••••••••" : k.dataset.key; $("keyShow").textContent = shown ? "Afficher" : "Masquer"; };
+$("keyCopy").onclick = async () => { try { await navigator.clipboard.writeText($("devKey").dataset.key); toast("Clé copiée", "À coller dans la configuration du capteur.", "ok"); } catch (e) { toast("Copie impossible", "Cliquez sur Afficher puis copiez la clé à la main."); } };
+$("keyRotate").onclick = async () => {
+  if (!await confirmBox("Créer une nouvelle clé ?", "L'ancienne clé sera refusée immédiatement : tous les capteurs devront recevoir la nouvelle (le simulateur la relit tout seul).", "Nouvelle clé")) return;
+  try { await post("/api/settings/device-key/rotate"); toast("Nouvelle clé créée", "Mettez à jour vos capteurs.", "ok"); loadSettings(); }
+  catch (err) { if (!(err instanceof AuthNeeded)) toast("Échec", err.message); }
+};
+
+/* ============ Connexion ============ */
+let setupMode = false;
+async function showAuth() {
+  stopLoop();
+  me = null; document.body.classList.remove("is-admin");
+  $("userBox").hidden = $("logoutBtn").hidden = true;
+  let info = {};
+  try { const r = await fetch("/api/auth/me"); info = await r.json(); if (r.ok) return start(info.user); } catch (e) { info = {}; }
+  setupMode = !!info.setup_needed;
+  $("auth").hidden = false; document.querySelector(".app").inert = true;
+  $("authTitle").textContent = setupMode ? "Bienvenue dans MaintenAI" : "Connexion";
+  $("authText").textContent = setupMode ? (info.local ? "Première utilisation : créez le compte administrateur (responsable maintenance)."
+                                                       : "Première utilisation : le compte administrateur doit être créé depuis l'ordinateur où tourne la passerelle.")
+                                        : "Connectez-vous pour accéder à la surveillance du parc.";
+  $("fName").hidden = !setupMode;
+  $("loginForm").name.required = setupMode;
+  $("loginForm").password.autocomplete = setupMode ? "new-password" : "current-password";
+  $("loginForm").password.minLength = setupMode ? 8 : 0;
+  $("authBtn").textContent = setupMode ? "Créer le compte et entrer" : "Se connecter";
+  $("authErr").textContent = "";
+  $("loginForm").username.focus();
+}
+$("loginForm").onsubmit = async e => {
+  e.preventDefault();
+  const f = $("loginForm");
+  $("authErr").textContent = "";
+  try {
+    const r = await post(setupMode ? "/api/auth/setup" : "/api/auth/login", {username: f.username.value, password: f.password.value, name: f.name.value});
+    f.reset(); start(r.user);
+  } catch (err) { $("authErr").textContent = err.message; }
+};
+$("logoutBtn").onclick = async () => { try { await post("/api/auth/logout"); } catch (e) {} showAuth(); };
+
+function start(user) {
+  me = user;
+  $("auth").hidden = true; document.querySelector(".app").inert = false;
+  document.body.classList.toggle("is-admin", user.role === "admin");
+  $("userBox").hidden = $("logoutBtn").hidden = false;
+  $("userAv").textContent = initials(user.name); $("userName").textContent = user.name; $("userRole").textContent = ROLE[user.role] || user.role;
+  setView(view);
+  stopLoop(); timer = setInterval(refresh, 1000); refresh();
+}
+function stopLoop() { if (timer) clearInterval(timer); timer = null; }
+
 /* ============ Boucle de rafraîchissement ============ */
 function setGateway(ok) {
   $("gwDot").className = "dot " + (ok ? "normal" : "alerte");
@@ -710,7 +1545,7 @@ function setGateway(ok) {
   $("live").innerHTML = ok ? "<i></i>En direct" : "<i></i>Déconnecté";
   // sans passerelle : un écran clair qui dit quoi faire, plutôt que des données figées
   $("downState").hidden = ok;
-  if (!ok) { $("kpis").hidden = true; $("emptyState").hidden = true; $("detail").hidden = true; }
+  if (!ok) { setView("monitor"); $("kpis").hidden = true; $("emptyState").hidden = true; $("detail").hidden = true; }
   else $("kpis").hidden = false;
 }
 
@@ -720,7 +1555,7 @@ function notifyNewAlerts() {
     const key = `${m.machine}#${a.id}`;
     if (!seenAlerts.has(key)) {
       seenAlerts.add(key);
-      if (initialized) toast(`Alerte · ${m.machine}`, (a.top_sensors || []).slice(0, 2).map(s => `${splitLabel(s.label)[0]} ${Math.round(s.share * 100)} %`).join(", ") || "Comportement anormal détecté");
+      if (initialized) toast(`Alerte · ${title(m)}`, (a.top_sensors || []).slice(0, 2).map(s => `${splitLabel(s.label)[0]} ${Math.round(s.share * 100)} %`).join(", ") || "Comportement anormal détecté");
     }
   });
   initialized = true;
@@ -733,6 +1568,7 @@ async function refresh() {
     notifyNewAlerts();
     if (!selected && fleet.length) selected = fleet[0].machine;
     renderFleet();
+    if (view !== "monitor") return;
     $("emptyState").hidden = fleet.length > 0;
     $("detail").hidden = !selected;
     if (!selected) return;
@@ -742,6 +1578,8 @@ async function refresh() {
     ]);
     current = m; points = h.points; renderDetail();
   } catch (e) {
+    if (e instanceof AuthNeeded) return;
+    if (e.status === 404 && selected) { selected = null; return; }
     if (++failures > 1) setGateway(false);
   }
 }
@@ -752,8 +1590,7 @@ if (location.protocol === "file:") {
   $("downTitle").textContent = "Ouvrez cette page via la passerelle";
   $("downText").textContent = "Le tableau de bord ne fonctionne pas en double-cliquant sur le fichier. Lancez la passerelle dans un terminal :";
 } else {
-  setInterval(refresh, 1000);
-  refresh();
+  showAuth();
 }
 </script>
 </body>

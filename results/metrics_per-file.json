@@ -6,49 +6,49 @@
     "long_factor": 3,
     "smooth": 15,
     "sensitivity": "equilibre",
-    "threshold_factor": 1.5,
+    "threshold_factor": 6.0,
     "train_rows": 400
   },
   "overall": {
-    "precision": 0.824,
-    "recall": 0.8,
-    "f1": 0.812,
-    "false_alarm_rate": 0.198,
+    "precision": 0.789,
+    "recall": 0.833,
+    "f1": 0.81,
+    "false_alarm_rate": 0.258,
     "n_points": 23801,
     "events_detected": 0.941,
     "median_delay_s": 28.0,
-    "false_alerts_per_hour": 0.91
+    "false_alerts_per_hour": 0.61
   },
   "by_group": {
     "other": {
-      "precision": 0.737,
-      "recall": 0.778,
-      "f1": 0.757,
-      "false_alarm_rate": 0.314,
+      "precision": 0.726,
+      "recall": 0.803,
+      "f1": 0.763,
+      "false_alarm_rate": 0.342,
       "n_points": 9329,
       "events_detected": 0.857,
-      "median_delay_s": 10.5,
+      "median_delay_s": 8.0,
       "false_alerts_per_hour": 0.77
     },
     "valve1": {
-      "precision": 0.872,
-      "recall": 0.838,
-      "f1": 0.854,
-      "false_alarm_rate": 0.143,
+      "precision": 0.82,
+      "recall": 0.865,
+      "f1": 0.842,
+      "false_alarm_rate": 0.22,
       "n_points": 11760,
       "events_detected": 1.0,
-      "median_delay_s": 46.5,
-      "false_alerts_per_hour": 1.22
+      "median_delay_s": 39.0,
+      "false_alerts_per_hour": 0.31
     },
     "valve2": {
-      "precision": 0.97,
-      "recall": 0.713,
-      "f1": 0.822,
-      "false_alarm_rate": 0.028,
+      "precision": 0.887,
+      "recall": 0.791,
+      "f1": 0.836,
+      "false_alarm_rate": 0.128,
       "n_points": 2712,
       "events_detected": 1.0,
-      "median_delay_s": 53.5,
-      "false_alerts_per_hour": 0.0
+      "median_delay_s": 56.5,
+      "false_alerts_per_hour": 1.33
     }
   }
 }

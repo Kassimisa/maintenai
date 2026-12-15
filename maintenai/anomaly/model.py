@@ -33,10 +33,51 @@ METHODS = ("mahalanobis", "pca", "autoencoder", "iforest")
 # - sensible  : rate le moins de pannes, plus de fausses alertes ;
 # - equilibre : meilleur compromis (réglage par défaut) ;
 # - precis    : presque aucune fausse alerte, alerte un peu plus tard.
-SENSITIVITY = {"sensible": 1.0, "equilibre": 1.5, "precis": 3.0}
+# Recalibré en décembre 2026 après suppression de l'artefact des premières lignes (fenêtres
+# glissantes incomplètes) qui gonflait le seuil : x6 = mêmes performances qu'avant (F1 0,81)
+# avec moins de fausses alertes (0,61/h contre 0,91/h sur SKAB).
+SENSITIVITY = {"sensible": 4.0, "equilibre": 6.0, "precis": 12.0}
+# La marge dépend de la quantité d'apprentissage : sur peu de mesures, le maximum observé
+# sous-estime les variations normales ; sur plusieurs heures, il les couvre déjà. Mesuré sur
+# le simulateur (0 fausse alerte et toutes les pannes vues) : x6 après 400 s, x2 après 1 h,
+# x1,5 après 6 h -> marge = sensibilité x racine(370 / mesures apprises), au moins 1/4.
+REF_ROWS = 370      # 400 mesures moins les 30 premières (fenêtres incomplètes) : banc SKAB
+MIN_SCALE = 0.25
+
+# Capteur figé (bloqué, débranché, câble coupé) : un capteur qui varie normalement et dont la
+# valeur ne bouge presque plus pendant `history_needed` secondes. Un modèle statistique ne le
+# voit pas (la valeur figée reste « normale »), d'où cette règle dédiée.
+FROZEN_RATIO = 0.02     # anciens modèles : écart-type glissant < 2 % de l'écart-type global
+# Référence = bruit à court terme (écart-type sur 30 s, valeur médiane en marche normale) et
+# non l'écart-type global : sur une machine à plusieurs régimes, l'écart entre régimes gonfle
+# l'écart-type global et le bruit ordinaire du débit passait pour un capteur figé.
+FROZEN_NOISE_RATIO = 0.05
+FROZEN_SEVERITY = 2.0   # score imposé = 2 x seuil : alerte franche, santé 0 %
 
 MIN_TRAIN_ROWS = 60          # en dessous : refus
 RECOMMENDED_TRAIN_ROWS = 300  # en dessous : avertissement
+
+
+def short_noise(x: pd.DataFrame, window: int, rows: np.ndarray | None = None) -> dict:
+    """Bruit habituel de chaque capteur : écart-type sur `window` s, médiane sur les lignes
+    `rows` (fenêtres calculées sur le flux continu ; la médiane ignore celles à cheval sur
+    un changement de régime)."""
+    moving = x.rolling(window, min_periods=window).std()
+    if rows is not None:
+        moving = moving[np.asarray(rows, bool)]
+    return {s: float(v) for s, v in moving.median().fillna(0).items()}
+
+
+def frozen_mask(x: pd.DataFrame, window: int, noise: dict | None, global_std: dict | None) -> pd.DataFrame:
+    """Vrai pour chaque (seconde, capteur) où le capteur ne varie presque plus depuis `window` s."""
+    if noise:
+        ref, ratio = pd.Series(noise, dtype=float).reindex(x.columns), FROZEN_NOISE_RATIO
+    else:  # modèle enregistré avant le bruit à court terme
+        ref, ratio = pd.Series(global_std or {}, dtype=float).reindex(x.columns), FROZEN_RATIO
+    if ref.isna().all():
+        return pd.DataFrame(False, index=x.index, columns=x.columns)
+    moving = x.rolling(window, min_periods=window).std()
+    return (moving < ratio * ref) & (ref > 0)
 
 
 @dataclass
@@ -65,6 +106,9 @@ class AnomalyDetector:
     threshold: float | None = field(default=None, init=False)
     feature_names: list[str] = field(default_factory=list, init=False)
     trained_info: dict = field(default_factory=dict, init=False)
+    sensor_std: dict = field(default_factory=dict, init=False)  # variabilité normale par capteur
+    sensor_mean: dict = field(default_factory=dict, init=False)  # valeur normale par capteur
+    short_noise: dict = field(default_factory=dict, init=False)  # bruit habituel sur 30 s (capteur figé)
 
     def __post_init__(self) -> None:
         if self.method not in METHODS:
@@ -72,6 +116,8 @@ class AnomalyDetector:
         if self.sensitivity not in SENSITIVITY:
             raise ValueError(f"Sensibilité inconnue : {self.sensitivity!r}. "
                              f"Choix : {', '.join(SENSITIVITY)}")
+        # marge adaptée à la quantité d'apprentissage, sauf multiplicateur imposé
+        self.auto_scale = self.threshold_factor is None and self.method != "iforest"
         if self.method == "iforest" and self.threshold_factor is None:
             # scores bornés entre 0 et 1 : un multiplicateur n'a pas de sens, on garde le
             # réglage d'origine (quantile 99 % des scores normaux)
@@ -143,20 +189,36 @@ class AnomalyDetector:
             raise RuntimeError("Le modèle n'est pas entraîné : appelez fit() d'abord.")
 
     # --- API publique --------------------------------------------------------------------
-    def fit(self, normal_df: pd.DataFrame) -> "AnomalyDetector":
-        """Apprend le fonctionnement normal (données SANS panne, 1 mesure par seconde)."""
-        n = len(normal_df)
+    def fit(self, normal_df: pd.DataFrame, mask: np.ndarray | None = None) -> "AnomalyDetector":
+        """Apprend le fonctionnement normal (données SANS panne, 1 mesure par seconde).
+        `mask` (optionnel) : lignes à apprendre ; les fenêtres glissantes sont calculées sur
+        tout le flux (utilisé pour apprendre un régime de marche parmi d'autres)."""
+        keep = np.ones(len(normal_df), bool) if mask is None else np.asarray(mask, bool).copy()
+        # premières lignes : fenêtres glissantes incomplètes (écart-type nul…) -> scores
+        # artificiellement énormes qui gonfleraient le seuil ; écartées si possible
+        warm = min(self.history_needed, len(keep))
+        if keep[warm:].sum() >= MIN_TRAIN_ROWS:
+            keep[:warm] = False
+        n = int(keep.sum())
         if n < MIN_TRAIN_ROWS:
             raise ValueError(f"Pas assez de données normales : {n} lignes (minimum {MIN_TRAIN_ROWS}).")
         if n < RECOMMENDED_TRAIN_ROWS:
             warnings.warn(f"Seulement {n} lignes d'apprentissage : au moins "
                           f"{RECOMMENDED_TRAIN_ROWS} sont recommandées (idéalement plusieurs heures).")
+        normal = self.prepare(normal_df)[keep]
+        self.sensor_std = {s: float(v) for s, v in normal.std().items()}
+        self.sensor_mean = {s: float(v) for s, v in normal.mean().items()}
+        self.short_noise = short_noise(self.prepare(normal_df), self.history_needed, keep)
         F = self._features(normal_df)
         self.feature_names = list(F.columns)
-        Z = self.scaler.fit_transform(F.to_numpy())
-        self.model = self._build(Z)
-        scores = self._smooth(self._raw(Z))
-        self.threshold = float(np.quantile(scores, self.threshold_quantile) * self.threshold_factor)
+        X = F.to_numpy()
+        self.scaler.fit(X[keep])
+        Z = self.scaler.transform(X)
+        self.model = self._build(Z[keep])
+        scores = self._smooth(self._raw(Z))[keep]
+        self.base_threshold = float(np.quantile(scores, self.threshold_quantile))
+        self.data_scale = float(max(MIN_SCALE, np.sqrt(REF_ROWS / n))) if self.auto_scale else 1.0
+        self.threshold = self.base_threshold * self.threshold_factor * self.data_scale
         self.trained_info = {
             "rows": n,
             "start": str(normal_df.index[0]) if n else None,
@@ -165,10 +227,30 @@ class AnomalyDetector:
         }
         return self
 
-    def raw_scores(self, df: pd.DataFrame) -> np.ndarray:
-        """Score d'anomalie NON lissé par ligne."""
+    def set_sensitivity(self, sensitivity: str) -> None:
+        """Change la sensibilité sans réapprendre (le seuil est recalculé)."""
+        if sensitivity not in SENSITIVITY:
+            raise ValueError(f"Sensibilité inconnue : {sensitivity!r}. Choix : {', '.join(SENSITIVITY)}")
         self._check_fitted()
-        return self._raw(self.scaler.transform(self._features(df).to_numpy()))
+        scale = getattr(self, "data_scale", 1.0)
+        base = getattr(self, "base_threshold", None) or self.threshold / self.threshold_factor / scale
+        self.sensitivity, self.threshold_factor = sensitivity, SENSITIVITY[sensitivity]
+        self.base_threshold, self.threshold = base, base * self.threshold_factor * scale
+
+    def frozen(self, df: pd.DataFrame) -> pd.DataFrame:
+        """Vrai pour chaque (seconde, capteur) où le capteur est figé depuis `history_needed` s."""
+        x = self.prepare(df)
+        return frozen_mask(x, self.history_needed, getattr(self, "short_noise", None),
+                           getattr(self, "sensor_std", None))
+
+    def raw_scores(self, df: pd.DataFrame) -> np.ndarray:
+        """Score d'anomalie NON lissé par ligne (capteur figé : au moins 2 x le seuil)."""
+        self._check_fitted()
+        raw = self._raw(self.scaler.transform(self._features(df).to_numpy()))
+        # début de flux : fenêtres glissantes incomplètes -> pas de jugement (score 0)
+        raw[: self.history_needed - 1] = 0.0
+        stuck = self.frozen(df).any(axis=1).to_numpy()
+        return np.where(stuck, np.maximum(raw, FROZEN_SEVERITY * self.threshold), raw)
 
     def score(self, df: pd.DataFrame) -> np.ndarray:
         """Score d'anomalie par ligne (plus haut = plus anormal), lissé dans le temps."""
@@ -197,7 +279,13 @@ class AnomalyDetector:
         by_sensor = parts.T.groupby(lambda f: sensor_of(f, self.sensors)).sum().T
         by_sensor = by_sensor.reindex(columns=list(self.sensors))
         total = by_sensor.sum(axis=1).replace(0, np.nan)
-        return by_sensor.div(total, axis=0).fillna(0)
+        shares = by_sensor.div(total, axis=0).fillna(0)
+        stuck = self.frozen(df)
+        rows = stuck.any(axis=1)
+        if rows.any():  # capteur figé : c'est lui le responsable
+            s = stuck.loc[rows].astype(float)
+            shares.loc[rows] = s.div(s.sum(axis=1), axis=0)[shares.columns].to_numpy()
+        return shares
 
     def save(self, path: Path) -> None:
         path = Path(path)

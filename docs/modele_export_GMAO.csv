@@ -1,0 +1,4 @@
+date;machine;probleme;cause;action;duree_h
+2026-03-14;EXEMPLE-pompe-1;Vibrations et bruit côté palier accouplement;Roulement usé, graisse noircie;Remplacement du roulement côté accouplement + graissage;3,5
+2026-04-02;EXEMPLE-pompe-1;Fuite au niveau de l'arbre;Garniture mécanique usée;Remplacement de la garniture mécanique;4
+2026-05-20;EXEMPLE-moteur-2;Déclenchement du disjoncteur au démarrage;Phase coupée (fusible);Remplacement du fusible, serrage des bornes;1

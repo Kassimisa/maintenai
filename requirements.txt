@@ -7,3 +7,5 @@ pypdf>=4.0
 requests>=2.31
 streamlit>=1.30
 pytest>=8.0
+qdrant-client>=1.9
+openpyxl>=3.1

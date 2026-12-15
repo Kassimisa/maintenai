@@ -1,0 +1,218 @@
+{
+ "source": "Ordres de travail réels anonymisés (UWA NLP-TLP, engins miniers, Australie)",
+ "pump_orders": 18621,
+ "causes": {
+  "garniture": {
+   "count": 91,
+   "actions": [
+    {
+     "action": "remplacer",
+     "share": 0.32
+    },
+    {
+     "action": "réparer",
+     "share": 0.15
+    },
+    {
+     "action": "resserrer / régler",
+     "share": 0.05
+    }
+   ],
+   "examples": [
+    "pump drive input shaft seal leaking",
+    "repack water pump gland",
+    "reseal water pump gland seal"
+   ]
+  },
+  "tuyauterie": {
+   "count": 464,
+   "actions": [
+    {
+     "action": "réparer",
+     "share": 0.14
+    },
+    {
+     "action": "remplacer",
+     "share": 0.12
+    },
+    {
+     "action": "graisser",
+     "share": 0.03
+    }
+   ],
+   "examples": [
+    "reseal leaking hoses on tc pump.",
+    "reseal leaking hoses on t/con pump.",
+    "replace leaking fan pump hose"
+   ]
+  },
+  "roulements": {
+   "count": 22,
+   "actions": [
+    {
+     "action": "remplacer",
+     "share": 0.32
+    },
+    {
+     "action": "graisser",
+     "share": 0.14
+    },
+    {
+     "action": "contrôler",
+     "share": 0.14
+    }
+   ],
+   "examples": [
+    "check hoist lube pump/bearing temps",
+    "replace rear pump drive support bearing",
+    "aux pump gearbox input bearing worn"
+   ]
+  },
+  "alignement": {
+   "count": 161,
+   "actions": [
+    {
+     "action": "remplacer",
+     "share": 0.53
+    },
+    {
+     "action": "réparer",
+     "share": 0.11
+    },
+    {
+     "action": "contrôler",
+     "share": 0.02
+    }
+   ],
+   "examples": [
+    "repair water pump coupling",
+    "replace pump drive coupling",
+    "pump driveline coupling change"
+   ]
+  },
+  "filtre": {
+   "count": 221,
+   "actions": [
+    {
+     "action": "remplacer",
+     "share": 0.39
+    },
+    {
+     "action": "réparer",
+     "share": 0.05
+    },
+    {
+     "action": "contrôler",
+     "share": 0.01
+    }
+   ],
+   "examples": [
+    "replace main pump h/pressure filters",
+    "rep hose, pk brk release filter to pump",
+    "repl hose, pk brk release pump to filter"
+   ]
+  },
+  "surcharge": {
+   "count": 12,
+   "actions": [
+    {
+     "action": "remplacer",
+     "share": 0.25
+    },
+    {
+     "action": "réparer",
+     "share": 0.08
+    },
+    {
+     "action": "graisser",
+     "share": 0.08
+    }
+   ],
+   "examples": [
+    "replaced seized potable water pump",
+    "lift latches on pump covers seized",
+    "potable water pump seized"
+   ]
+  },
+  "fixations": {
+   "count": 78,
+   "actions": [
+    {
+     "action": "graisser",
+     "share": 0.13
+    },
+    {
+     "action": "remplacer",
+     "share": 0.03
+    },
+    {
+     "action": "réparer",
+     "share": 0.01
+    }
+   ],
+   "examples": [
+    "tank water pump loose at mounts",
+    "water spray pump mounts broken.",
+    "water pump switch loose"
+   ]
+  },
+  "desequilibre": {
+   "count": 8,
+   "actions": [
+    {
+     "action": "contrôler",
+     "share": 0.25
+    }
+   ],
+   "examples": [
+    "inspect vibration around pump drive area",
+    "aux pump vibration na",
+    "fuel fill pump vibrating and noisey"
+   ]
+  },
+  "alimentation": {
+   "count": 84,
+   "actions": [
+    {
+     "action": "réparer",
+     "share": 0.17
+    },
+    {
+     "action": "remplacer",
+     "share": 0.15
+    },
+    {
+     "action": "contrôler",
+     "share": 0.02
+    }
+   ],
+   "examples": [
+    "remove prelube pump & wiring.",
+    "electrical problems on pump",
+    "replace main pump stroker cables"
+   ]
+  },
+  "capteur": {
+   "count": 158,
+   "actions": [
+    {
+     "action": "remplacer",
+     "share": 0.23
+    },
+    {
+     "action": "réparer",
+     "share": 0.08
+    },
+    {
+     "action": "graisser",
+     "share": 0.06
+    }
+   ],
+   "examples": [
+    "tilt pump sensor error",
+    "hydraulic pump sensor error",
+    "main pump sensor error"
+   ]
+  }
+ }
+}

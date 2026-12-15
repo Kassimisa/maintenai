@@ -112,6 +112,41 @@ def test_find_alerts_locates_fault():
     assert alerts[0]["top_sensors"][0]["sensor"] == "Current"
 
 
+def test_frozen_sensor_is_detected_and_blamed():
+    df = make_signal(700, seed=4)
+    df.iloc[450:600, SENSORS.index("Pressure")] = 0.12  # capteur bloqué sur une valeur normale
+    model = AnomalyDetector().fit(df.iloc[:400])
+    alerts = find_alerts(model, df, skip=400)
+    assert len(alerts) == 1 and alerts[0]["frozen"] == ["Pressure"]
+    assert alerts[0]["top_sensors"][0]["sensor"] == "Pressure"
+    assert pd.Timestamp(alerts[0]["start"]) - df.index[450] < pd.Timedelta(seconds=45)
+
+
+def test_hysteresis_keeps_one_alert_while_score_hovers():
+    thr = 1.0
+    # passe au-dessus du seuil, redescend dans la zone d'attention (0.8), remonte, puis vraie accalmie
+    scores = np.r_[np.zeros(10), [1.2] * 5, [0.8] * 50, [1.3] * 5, [0.1] * 40]
+    assert monitor.alert_episodes(scores, thr, merge_gap=30) == [(10, 69)]
+    # sans hystérésis (relâchement au seuil lui-même) : deux alertes
+    assert len(monitor.alert_episodes(scores, thr, merge_gap=30, release=1.0)) == 2
+
+
+def test_same_problem_reappearing_is_grouped():
+    top = [{"sensor": "Current", "label": "", "share": 0.9}]
+    other = [{"sensor": "Pressure", "label": "", "share": 0.9}]
+    base = {"severity": 2.0, "frozen": [], "duration_s": 60}
+    alerts = [
+        {**base, "start": "2026-01-01 00:00", "end": "2026-01-01 01:00", "top_sensors": top},
+        {**base, "start": "2026-01-02 00:00", "end": "2026-01-02 01:00", "top_sensors": top, "severity": 3.0},
+        {**base, "start": "2026-01-02 02:00", "end": "2026-01-02 03:00", "top_sensors": other},
+        {**base, "start": "2026-01-09 00:00", "end": "2026-01-09 01:00", "top_sensors": other},
+    ]
+    grouped = monitor.group_alerts(alerts)
+    assert [a["occurrences"] for a in grouped] == [2, 1, 1]  # 3 jours plus tard : nouveau problème
+    assert grouped[0]["severity"] == 3.0 and grouped[0]["end"] == "2026-01-02 01:00"
+    assert not monitor.same_problem({**alerts[0], "repaired": True}, top, 3600)
+
+
 def test_stream_matches_batch():
     df = with_fault()
     model = AnomalyDetector().fit(df.iloc[:400])

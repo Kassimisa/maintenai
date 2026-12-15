@@ -12,6 +12,13 @@ data/index/
 data/manuals/*
 !data/manuals/.gitkeep
 data/raw/
+data/nasa_ims/
+data/public_maintenance/
+data/maintenai.db*
+data/device_key.txt
+data/qdrant/
+data/historique/
+backups/
 _skab_check/
 
 # Modèles entraînés
@@ -22,6 +29,7 @@ results/*
 !results/metrics_per-file.json
 !results/metrics_global.json
 !results/comparison_per-file.json
+!results/nasa_validation.md
 
 # Divers
 .env
